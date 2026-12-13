@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suite Kurikulum AI - SMP Negeri 10 Tarakan</title>
+    <link rel="icon" href="https://lh3.googleusercontent.com/d/1i82llPU1_OoXCVIVQKOHVrRNkV1Cc5Ho" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        /* Gaya Pratinjau Dokumen Modul Ajar (A4) */
+        #preview-content h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-top: 0.75rem;
+            margin-bottom: 0.75rem;
+            text-align: center;
+            color: #1e3a8a;
+            line-height: 1.3;
+        }
+        #preview-content h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-top: 1.4rem;
+            margin-bottom: 0.65rem;
+            color: #1d4ed8;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 0.25rem;
+            text-transform: uppercase;
+        }
+        #preview-content h3 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            margin-bottom: 0.45rem;
+            color: #2563eb;
+        }
+        #preview-content p {
+            margin-bottom: 0.75rem;
+            line-height: 1.65;
+            text-align: justify;
+            font-size: 0.94rem;
+        }
+        #preview-content ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 0.85rem;
+            font-size: 0.94rem;
+        }
+        #preview-content ol {
+            list-style-type: decimal;
+            margin-left: 1.5rem;
+            margin-bottom: 0.85rem;
+            font-size: 0.94rem;
+        }
+        #preview-content li {
+            margin-bottom: 0.35rem;
+            line-height: 1.6;
+        }
+        #preview-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.25rem;
+            font-size: 0.9rem;
+        }
+        #preview-content th, #preview-content td {
+            border: 1px solid #94a3b8;
+            padding: 0.6rem 0.75rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        #preview-content th {
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            font-weight: 700;
+        }
+        #preview-content strong {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        /* Tabel transparan (tanda tangan) */
+        #preview-content table.no-border,
+        #preview-content table.no-border th,
+        #preview-content table.no-border td {
+            border: none !important;
+            background-color: transparent !important;
+        }
+
+        /* Styling Output HTML Administrasi Perangkat Ajar */
+        #perangkat-preview-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+            font-size: 0.88rem;
+        }
+        #perangkat-preview-content th, #perangkat-preview-content td {
+            border: 1px solid #334155;
+            padding: 0.55rem 0.65rem;
+            vertical-align: top;
+        }
+        #perangkat-preview-content th {
+            background-color: #1a3a5c;
+            color: #ffffff;
+            font-weight: 700;
+            text-align: center;
+        }
+        #perangkat-preview-content table[style*="border:none"],
+        #perangkat-preview-content table[style*="border: none"],
+        #perangkat-preview-content table.no-border {
+            border: none !important;
+        }
+        #perangkat-preview-content table[style*="border:none"] td,
+        #perangkat-preview-content table[style*="border: none"] td,
+        #perangkat-preview-content table.no-border td {
+            border: none !important;
+            background-color: transparent !important;
+        }
+
+        /* Page break helper */
+        .page-break {
+            display: block;
+            width: 100%;
+            border-bottom: 2px dashed #94a3b8;
+            margin: 1.75rem 0;
+            position: relative;
+        }
+        .page-break::after {
+            content: "Batas Halaman (Cover)";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffffff;
+            padding: 0 12px;
+            color: #64748b;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        /* Animasi Loading */
+        .loader {
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #2563eb;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Notifikasi Toast Pengganti alert() -->
+    <div id="toastBox" class="hidden fixed top-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transition-all duration-300">
+        <i id="toastIcon" class="fas fa-info-circle text-blue-400 text-lg"></i>
+        <p id="toastText" class="text-xs sm:text-sm font-medium leading-snug"></p>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 1: PORTAL LOGIN KHUSUS ASN SMP NEGERI 10 TARAKAN              -->
+    <!-- ===================================================================== -->
+    <div id="loginSection" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 p-4">
+        <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+            <!-- Header Kartu Login -->
+            <div class="bg-gradient-to-r from-blue-800 to-indigo-900 p-6 text-center text-white relative">
+                <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg p-1.5 border border-blue-200">
+                    <img src="https://lh3.googleusercontent.com/d/1i82llPU1_OoXCVIVQKOHVrRNkV1Cc5Ho" alt="Logo SMP Negeri 10 Tarakan" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e40af/ffffff?text=SMPN10';">
+                </div>
+                <span class="inline-block bg-blue-950/70 text-blue-200 text-[11px] font-semibold px-3 py-1 rounded-full tracking-wide uppercase mb-1.5 border border-blue-400/30">
+                    Portal Tenaga Pendidik ASN
+                </span>
+                <h1 class="text-xl font-extrabold tracking-tight">SMP NEGERI 10 TARAKAN</h1>
+                <p class="text-xs text-blue-200 mt-1">Suite Kurikulum AI &bull; Modul Deep Learning &amp; Perangkat Ajar</p>
+            </div>
+
+            <!-- Form Login ASN -->
+            <form id="loginForm" class="p-6 space-y-4">
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex items-start space-x-2.5">
+                    <i class="fas fa-shield-alt text-amber-600 mt-0.5 text-sm"></i>
+                    <div>
+                        <p class="font-semibold">Akses Terbatas Guru ASN / PPPK SMPN 10 Tarakan</p>
+                        <p class="mt-0.5 text-amber-700">Untuk menjaga stabilitas kuota server AI, setiap akun ASN dibatasi maksimal <strong>3 kali generate dokumen AI per hari</strong> (berlaku gabungan untuk Modul Ajar &amp; Perangkat Ajar).</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Lengkap &amp; Gelar <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fas fa-user-tie"></i></span>
+                        <input type="text" id="loginNama" placeholder="Contoh: Basuki Rahmat, S.Kom." class="w-full pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" required>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">NIP / NIPPPK (18 Digit) <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fas fa-id-card"></i></span>
+                            <input type="text" id="loginNip" maxlength="18" placeholder="198501012010011001" class="w-full pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl text-sm font-mono focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Status Kepegawaian</label>
+                        <select id="loginStatus" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white">
+                            <option value="PNS">ASN - PNS</option>
+                            <option value="PPPK">ASN - PPPK</option>
+                            <option value="GTT/Guru">Guru Mapel SMPN 10</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kode Akses Sekolah <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fas fa-key"></i></span>
+                        <input type="password" id="loginKode" placeholder="Masukkan kode akses sekolah" class="w-full pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" required>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+                        <i class="fas fa-info-circle text-blue-600 mr-1"></i>Untuk memperoleh Kode Akses Sekolah, silakan menghubungi bagian kepegawaian/admin: <strong class="text-slate-700">Basuki Rahmat, S.Kom.</strong>
+                    </p>
+                </div>
+
+                <!-- Pengaturan Opsional API Key Pribadi untuk GitHub Hosting -->
+                <details class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs">
+                    <summary class="font-semibold text-slate-700 cursor-pointer select-none flex items-center justify-between">
+                        <span><i class="fas fa-cog text-blue-600 mr-1.5"></i>Pengaturan API Key Gemini (Opsional)</span>
+                        <span class="text-[10px] text-slate-400">Klik untuk atur</span>
+                    </summary>
+                    <div class="mt-2.5 space-y-2">
+                        <p class="text-slate-500 leading-relaxed">Jika Anda menjalankan aplikasi ini di Peramban dan memiliki kunci API Google Gemini pribadi, tempelkan di bawah ini agar bebas batas kuota harian.</p>
+                        <input type="password" id="loginApiKey" placeholder="AIzaSy... (Kosongkan jika memakai bawaan server)" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono focus:ring-blue-500 focus:border-blue-500 outline-none bg-white">
+                    </div>
+                </details>
+
+                <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 rounded-xl shadow-lg hover:shadow-xl transition duration-200 flex items-center justify-center space-x-2 text-sm">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Masuk ke Ruang Kerja Guru ASN</span>
+                </button>
+            </form>
+
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 text-center text-[11px] text-slate-500">
+                &copy; 2026 Tim Pengembang Kurikulum &bull; SMP Negeri 10 Tarakan, Kaltara
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 2: APLIKASI SUITE KURIKULUM AI (SETELAH LOGIN)                -->
+    <!-- ===================================================================== -->
+    <div id="appSection" class="hidden flex-1 flex flex-col min-h-screen">
+
+        <!-- Header Utama -->
+        <header class="bg-white shadow-sm sticky top-0 z-30 px-4 py-3 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
+                <!-- Identitas Aplikasi & Sekolah -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-11 h-11 bg-white p-1 rounded-xl shadow-sm border border-slate-200 flex items-center justify-center flex-shrink-0">
+                        <img src="https://lh3.googleusercontent.com/d/1i82llPU1_OoXCVIVQKOHVrRNkV1Cc5Ho" alt="Logo SMPN 10 Tarakan" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/48x48/1d4ed8/ffffff?text=SMPN10';">
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h1 class="text-base sm:text-lg font-extrabold text-slate-800 leading-tight">Suite Kurikulum AI</h1>
+                            <span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Fase D (SMP)</span>
+                        </div>
+                        <p class="text-xs text-slate-500 font-medium">SMP Negeri 10 Tarakan &bull; Kurikulum Nasional</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Cepat Dashboard / Workspace -->
+                <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+                    <button type="button" id="navDashboardBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 bg-white text-blue-700 shadow-xs">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </button>
+                    <button type="button" id="navModulBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 text-slate-600 hover:text-slate-900">
+                        <i class="fas fa-brain"></i>
+                        <span class="hidden sm:inline">Modul Deep Learning</span>
+                        <span class="sm:hidden">Modul</span>
+                    </button>
+                    <button type="button" id="navPerangkatBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 text-slate-600 hover:text-slate-900">
+                        <i class="fas fa-folder-open"></i>
+                        <span class="hidden sm:inline">Perangkat Lengkap (6 Dok)</span>
+                        <span class="sm:hidden">Perangkat</span>
+                    </button>
+                </div>
+
+                <!-- Status Kuota ASN & Profil Login -->
+                <div class="flex items-center space-x-3">
+                    <!-- Indikator Kuota Harian -->
+                    <div id="quotaBadge" class="flex items-center space-x-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                        <i class="fas fa-bolt text-emerald-600 text-xs"></i>
+                        <div class="text-xs">
+                            <span class="text-slate-600 hidden lg:inline">Kuota Harian: </span>
+                            <strong id="quotaText" class="text-emerald-700 font-bold">3 / 3 Tersisa</strong>
+                        </div>
+                    </div>
+
+                    <!-- Info Guru ASN -->
+                    <div class="hidden xl:flex flex-col text-right border-l border-slate-200 pl-3">
+                        <span id="headerGuruNama" class="text-xs font-bold text-slate-800">Nama Guru, S.Pd.</span>
+                        <span id="headerGuruNip" class="text-[11px] font-mono text-slate-500">NIP. 198001012010011001</span>
+                    </div>
+
+                    <!-- Tombol Keluar -->
+                    <button type="button" id="btnLogout" title="Keluar Sesi ASN" class="bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-200 hover:border-red-200 px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center space-x-1.5">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="hidden sm:inline">Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 bg-slate-100 flex flex-col">
+
+            <!-- ================================================================= -->
+            <!-- VIEW 0: DASHBOARD PEMILIHAN LAYANAN AI GURU ASN                   -->
+            <!-- ================================================================= -->
+            <div id="viewDashboard" class="max-w-6xl w-full mx-auto p-4 sm:p-8 space-y-6">
+                <!-- Banner Sapaan Guru ASN -->
+                <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-950 rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-blue-700/50 relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="space-y-2 max-w-2xl">
+                            <div class="inline-flex items-center space-x-2 bg-blue-950/80 border border-blue-400/30 px-3 py-1 rounded-full text-xs font-semibold text-blue-200">
+                                <i class="fas fa-school text-amber-400"></i>
+                                <span>Portal Administrasi Guru ASN &bull; SMP Negeri 10 Tarakan</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                                Selamat Datang, <span id="dashGuruNama" class="text-amber-300">Bapak/Ibu Guru</span>
+                            </h2>
+                            <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+                                Pilih layanan Kecerdasan Buatan (AI) di bawah ini untuk menyusun perangkat pembelajaran Kurikulum Nasional jenjang <strong>SMP (Fase D)</strong> secara terstruktur, kaya referensi akademik, dan siap ekspor ke format Word/PDF A4.
+                            </p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 min-w-[220px] text-center">
+                            <p class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Status Kuota Generate Hari Ini</p>
+                            <p id="dashQuotaBig" class="text-2xl font-black text-amber-300 my-1">3 / 3 Tersisa</p>
+                            <p class="text-[11px] text-blue-100">Reset otomatis setiap pukul 00.00 WITA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilihan 2 Workspace Utama -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Kartu 1: Modul Ajar Deep Learning -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between overflow-hidden group">
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-start justify-between">
+                                <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl shadow-xs group-hover:bg-blue-600 group-hover:text-white transition">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <span class="bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold px-3 py-1 rounded-full">
+                                    Rencana Pembelajaran Mendalam
+                                </span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-extrabold text-slate-800">1. Generator Modul Ajar Deep Learning</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                    Menyusun Rencana Pembelajaran Mendalam (RPM) jenjang SMP Fase D berbasis 3 pilar utama: <strong>Mindful, Meaningful, dan Joyful Learning</strong>.
+                                </p>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 space-y-2 text-xs text-slate-700">
+                                <p class="font-bold text-slate-800"><i class="fas fa-check-circle text-emerald-600 mr-1.5"></i>Kelengkapan Output:</p>
+                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-1">
+                                    <li>&bull; Cover Resmi SMPN 10 Tarakan</li>
+                                    <li>&bull; Pemetaan Diferensiasi (BB-SDB)</li>
+                                    <li>&bull; 8 Dimensi Profil Lulusan</li>
+                                    <li>&bull; Skenario Memahami-Mengaplikasi-Merefleksi</li>
+                                    <li>&bull; Rubrik Asesmen Autentik HOTS</li>
+                                    <li>&bull; Bahan Ajar, LKPD &amp; Pengesahan</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200">
+                            <button type="button" id="btnOpenModulCard" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-4 rounded-xl transition flex items-center justify-center space-x-2 shadow-md">
+                                <i class="fas fa-arrow-right"></i>
+                                <span>Buka Generator Modul Ajar Deep Learning</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 2: Perangkat Ajar Lengkap (6 Dokumen Administrasi) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between overflow-hidden group">
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-start justify-between">
+                                <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl shadow-xs group-hover:bg-indigo-600 group-hover:text-white transition">
+                                    <i class="fas fa-layer-group"></i>
+                                </div>
+                                <span class="bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold px-3 py-1 rounded-full">
+                                    6 Dokumen Administrasi Guru
+                                </span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-extrabold text-slate-800">2. Generator Perangkat Ajar Lengkap AI</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                    Menyusun 6 dokumen pokok administrasi perencanaan kurikulum semester dan tahunan jenjang <strong>SMP Fase D</strong> secara presisi dan siap cetak.
+                                </p>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 space-y-2 text-xs text-slate-700">
+                                <p class="font-bold text-slate-800"><i class="fas fa-check-circle text-indigo-600 mr-1.5"></i>6 Dokumen yang Dihasilkan:</p>
+                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-1">
+                                    <li><strong>1. Analisis CP</strong> (Rasional, KKO &amp; Profil)</li>
+                                    <li><strong>2. Tujuan Pembelajaran (TP)</strong></li>
+                                    <li><strong>3. Alur Tujuan Pembelajaran (ATP)</strong></li>
+                                    <li><strong>4. Program Tahunan (Prota)</strong></li>
+                                    <li><strong>5. Program Semester (Prosem)</strong></li>
+                                    <li><strong>6. KKTP</strong> (Rubrik 4 Level &amp; Interval)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200">
+                            <button type="button" id="btnOpenPerangkatCard" class="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-3 px-4 rounded-xl transition flex items-center justify-center space-x-2 shadow-md">
+                                <i class="fas fa-arrow-right"></i>
+                                <span>Buka Generator Perangkat Ajar (6 Dokumen)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Referensi Regulasi & Kurikulum SMP Fase D -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                    <h4 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider flex items-center mb-3">
+                        <i class="fas fa-book-reader text-blue-600 mr-2"></i>Landasan Referensi Kurikulum Nasional Jenjang SMP (Fase D) Terintegrasi
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-600">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <p class="font-bold text-slate-800 mb-1">1. Capaian Pembelajaran Fase D</p>
+                            <p>Mengacu pada Keputusan Kepala BSKAP Kemendikbudristek No. 032/H/KR/2024 tentang Capaian Pembelajaran pada Pendidikan Dasar (SMP/MTs Kelas VII–IX).</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <p class="font-bold text-slate-800 mb-1">2. Standar Penilaian &amp; KKTP</p>
+                            <p>Berpedoman pada Permendikbudristek No. 21 Tahun 2022 &amp; Panduan Pembelajaran dan Asesmen (PPA) Edisi Revisi 2024 dengan pendekatan rubrik &amp; interval nilai.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <p class="font-bold text-slate-800 mb-1">3. Pembelajaran Mendalam &amp; Profil Lulusan</p>
+                            <p>Mengintegrasikan Naskah Akademik Pembelajaran Mendalam (<em>Mindful, Meaningful, Joyful</em>) serta 8 Dimensi Profil Lulusan Kemendikdasmen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- VIEW 1: WORKSPACE MODUL AJAR DEEP LEARNING                        -->
+            <!-- ================================================================= -->
+            <div id="viewModul" class="hidden flex-1 flex flex-col">
+                <!-- Breadcrumb Kembali ke Dashboard -->
+                <div class="bg-blue-50 border-b border-blue-100 px-4 py-2">
+                    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center space-x-2 text-blue-800 font-semibold">
+                            <button type="button" id="btnBackDashFromModul" class="hover:underline flex items-center">
+                                <i class="fas fa-arrow-left mr-1.5"></i> Kembali ke Dashboard
+                            </button>
+                            <span>/</span>
+                            <span>Generator Modul Ajar Deep Learning (Fase D)</span>
+                        </div>
+                        <button type="button" id="btnSwitchToPerangkat" class="text-indigo-700 hover:underline font-bold">
+                            Pindah ke Perangkat Ajar (CP, TP, ATP, Prota, Prosem, KKTP) &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Form Input Modul Ajar (Dapat Dilipat agar Tampilan Dinamis & Lega) -->
+                <div class="max-w-6xl w-full mx-auto px-4 pt-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center space-x-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
+                                    <i class="fas fa-sliders-h"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-sm sm:text-base font-extrabold text-slate-800">Parameter Penyusunan Modul Ajar Deep Learning (SMP Fase D)</h2>
+                                    <p class="text-[11px] text-slate-500">Lengkapi identitas pembelajaran atau muat contoh referensi CP SMP Fase D</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-2">
+                                <select id="templateSmpSelect" class="bg-white border border-blue-200 text-blue-800 text-xs font-semibold rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none shadow-2xs">
+                                    <option value="">-- Muat Contoh Mapel SMP Fase D --</option>
+                                    <option value="ipa">IPA Kelas VII: Ekosistem Mangrove &amp; Bekantan Tarakan</option>
+                                    <option value="ips">IPS Kelas VIII: Potensi Kemaritiman &amp; Perdagangan Kaltara</option>
+                                    <option value="binggris">Bahasa Inggris Kelas VII: Descriptive Text (Local Tourism)</option>
+                                </select>
+                                <button type="button" id="btnToggleModulForm" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-1.5">
+                                    <i id="toggleModulFormIcon" class="fas fa-chevron-up"></i>
+                                    <span id="toggleModulFormText">Sembunyikan Form</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="modulFormBody" class="p-4 sm:p-6">
+                            <form id="modulForm" class="space-y-4">
+                                <!-- Baris 1: Identitas Penyusun & Pengesahan -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Satuan Pendidikan</label>
+                                        <input type="text" id="sekolah" value="SMP Negeri 10 Tarakan" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-slate-100 font-semibold text-slate-700" readonly>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Nama Penyusun (ASN)</label>
+                                        <input type="text" id="formGuruNama" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-slate-100 font-semibold text-slate-700" readonly>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">NIP Penyusun</label>
+                                        <input type="text" id="formGuruNip" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-slate-100 font-mono text-slate-700" readonly>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Tahun Pelajaran</label>
+                                        <input type="text" id="tahunAjaran" value="2026/2027" class="w-full border border-slate-300 rounded-lg p-2 text-xs focus:ring-blue-500 focus:border-blue-500 bg-white font-semibold" required>
+                                    </div>
+                                </div>
+
+                                <!-- Baris 2: Pengesahan Kepala Sekolah -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Kepala SMPN 10 Tarakan (Untuk Lembar Pengesahan)</label>
+                                        <input type="text" id="kepsekNama" value="IBRAHIM, M.Pd." class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">NIP Kepala Sekolah</label>
+                                        <input type="text" id="kepsekNip" value="197802152008011021" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm font-mono focus:ring-blue-500 focus:border-blue-500">
+                                    </div>
+                                </div>
+
+                                <!-- Baris 3: Kurikulum & Kelas SMP -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jenjang</label>
+                                        <select id="jenjang" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500 bg-white font-medium">
+                                            <option value="SMP/MTs" selected>SMP / MTs</option>
+                                            <option value="SD/MI">SD / MI</option>
+                                            <option value="SMA/MA">SMA / MA</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Fase Kurikulum</label>
+                                        <select id="fase" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500 bg-white font-medium">
+                                            <option value="Fase D (SMP Kelas VII-IX)" selected>Fase D (Kelas 7–9 SMP)</option>
+                                            <option value="Fase C">Fase C (Kelas 5–6)</option>
+                                            <option value="Fase E">Fase E (Kelas 10)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kelas</label>
+                                        <select id="kelas" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500 bg-white font-medium">
+                                            <option value="VII (Tujuh)" selected>Kelas VII (Tujuh)</option>
+                                            <option value="VIII (Delapan)">Kelas VIII (Delapan)</option>
+                                            <option value="IX (Sembilan)">Kelas IX (Sembilan)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Mata Pelajaran</label>
+                                        <input type="text" id="mapel" value="Ilmu Pengetahuan Alam (IPA)" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500" required>
+                                    </div>
+                                </div>
+
+                                <!-- Baris 4: Topik, Alokasi Waktu, Model -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Bab / Topik Utama</label>
+                                        <input type="text" id="topik" value="Ekosistem Pesisir & Hutan Mangrove" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sub Topik / Konteks Lokal</label>
+                                        <input type="text" id="subtopik" value="Interaksi Makhluk Hidup dan Konservasi Bekantan di Kota Tarakan" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Alokasi Waktu</label>
+                                        <input type="text" id="waktu" value="6 JP (3 x 40 menit) - 3 Pertemuan" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Model Pembelajaran</label>
+                                        <input type="text" id="model" value="Problem Based Learning (PBL) & Observasi Lapangan" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500" required>
+                                    </div>
+                                </div>
+
+                                <!-- Baris 5: Capaian Pembelajaran Fase D & Tujuan Pembelajaran -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Elemen Capaian Pembelajaran (CP) Fase D Rujukan</label>
+                                        <textarea id="cpRujukan" rows="3" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500" required>Pada akhir Fase D, peserta didik mampu mengidentifikasi interaksi antar makhluk hidup dan lingkungannya, serta dapat merancang upaya-upaya mencegah dan mengatasi pencemaran dan perubahan iklim.</textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tujuan Pembelajaran (TP) Spesifik</label>
+                                        <textarea id="tujuan" rows="3" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-blue-500 focus:border-blue-500" required>Peserta didik mampu menganalisis komponen biotik dan abiotik pada ekosistem hutan mangrove di Kota Tarakan, mengevaluasi dampak sampah plastik pesisir terhadap kelestarian habitat Bekantan (Nasalis larvatus), serta merancang poster/kampanye solusi pelestarian lingkungan secara kolaboratif.</textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Baris 6: Karakteristik Peserta Didik, Sarpras & Pendekatan -->
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Karakteristik Peserta Didik SMP</label>
+                                        <textarea id="karakteristik" rows="2" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs focus:ring-blue-500 focus:border-blue-500" required>Murid SMP kelas VII memiliki rasa ingin tahu tinggi terhadap lingkungan pesisir sekitar Kota Tarakan, gaya belajar dominan visual-kinestetik, senang bekerja dalam kelompok kecil.</textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sarana, Prasarana &amp; Media Digital</label>
+                                        <textarea id="sarpras" rows="2" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs focus:ring-blue-500 focus:border-blue-500" required>LCD Proyektor, Video Dokumenter Kawasan Konservasi Mangrove &amp; Bekantan (KKMB) Tarakan, Kartu Ekosistem, LKPD Investigasi, Kertas Plano &amp; Spidol.</textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Pendekatan Pembelajaran Mendalam</label>
+                                        <textarea id="pendekatan" rows="2" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs bg-blue-50/70 text-blue-900 font-semibold" readonly>Deep Learning (Mindful, Meaningful, Joyful) &amp; Diferensiasi (Konten, Proses, Produk)</textarea>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                                    <button type="submit" id="btnSubmit" class="w-full sm:w-auto px-10 bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 rounded-xl transition duration-200 flex justify-center items-center shadow-lg hover:shadow-xl">
+                                        <i class="fas fa-wand-magic-sparkles mr-2"></i>
+                                        <span>Generate Modul Ajar Deep Learning SMP</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Pratinjau & Ekspor Modul Ajar -->
+                <div class="w-full flex-1 flex flex-col relative max-w-6xl mx-auto px-4 my-6">
+                    <!-- Toolbar Pratinjau -->
+                    <div class="bg-slate-900 text-white p-3.5 flex flex-wrap justify-between items-center gap-3 shadow-sm rounded-t-2xl">
+                        <div class="flex items-center space-x-2">
+                            <i class="far fa-file-alt text-amber-400"></i>
+                            <h3 class="font-bold text-amber-300 text-xs sm:text-sm">Pratinjau Dokumen Modul Ajar (Standar Kertas A4)</h3>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button type="button" id="btnCopy" class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold py-2 px-3.5 rounded-lg transition duration-200 flex items-center">
+                                <i class="fas fa-copy mr-1.5"></i> Salin Teks
+                            </button>
+                            <button type="button" id="btnDownload" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 px-4 rounded-lg transition duration-200 flex items-center shadow-md">
+                                <i class="fas fa-file-word mr-1.5"></i> Unduh File Word (.doc)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Container Kertas Dokumen -->
+                    <div class="flex-1 bg-slate-200/70 p-4 sm:p-6 border border-t-0 border-slate-300 rounded-b-2xl relative flex flex-col items-center min-h-[380px]">
+                        <!-- Loading State -->
+                        <div id="loadingState" class="hidden absolute inset-0 bg-white/95 backdrop-blur-xs flex flex-col items-center justify-center z-10 rounded-b-2xl p-6 text-center">
+                            <div class="loader mb-4"></div>
+                            <p class="text-blue-900 font-bold text-base sm:text-lg">Tim Ahli Kurikulum SMP sedang menyusun Modul Ajar Anda...</p>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-md">Menyelaraskan CP Fase D (BSKAP 032/2024), 8 Dimensi Profil Lulusan, prinsip Mindful, Meaningful, Joyful, LKPD, dan Rubrik Asesmen SMPN 10 Tarakan.</p>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="emptyState" class="flex flex-col items-center justify-center text-slate-400 py-14 w-full text-center">
+                            <div class="w-16 h-16 bg-white rounded-2xl shadow-sm border border-slate-200 flex items-center justify-center mb-4">
+                                <i class="fas fa-file-signature text-3xl text-blue-400"></i>
+                            </div>
+                            <p class="font-bold text-base text-slate-600">Belum ada Modul Ajar yang dihasilkan</p>
+                            <p class="text-xs text-slate-500 mt-1 max-w-md">Lengkapi data pembelajaran di atas (atau pilih contoh mapel SMP Fase D), lalu klik tombol <strong>Generate Modul Ajar Deep Learning SMP</strong>.</p>
+                        </div>
+
+                        <!-- A4 Paper View -->
+                        <div id="paperView" class="hidden w-full max-w-[210mm] bg-white shadow-xl border border-slate-200 p-6 sm:p-12 mt-1 mb-8 rounded-sm">
+                            <div id="preview-content" class="w-full break-words text-slate-800">
+                                <!-- Hasil AI akan dirender di sini -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- VIEW 2: WORKSPACE PERANGKAT AJAR LENGKAP AI (6 DOKUMEN)           -->
+            <!-- ================================================================= -->
+            <div id="viewPerangkat" class="hidden flex-1 flex flex-col">
+                <!-- Breadcrumb Kembali ke Dashboard -->
+                <div class="bg-indigo-50 border-b border-indigo-100 px-4 py-2">
+                    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center space-x-2 text-indigo-900 font-semibold">
+                            <button type="button" id="btnBackDashFromPerangkat" class="hover:underline flex items-center">
+                                <i class="fas fa-arrow-left mr-1.5"></i> Kembali ke Dashboard
+                            </button>
+                            <span>/</span>
+                            <span>Generator Perangkat Ajar Lengkap (Analisis CP, TP, ATP, Prota, Prosem, KKTP)</span>
+                        </div>
+                        <button type="button" id="btnSwitchToModul" class="text-blue-700 hover:underline font-bold">
+                            &larr; Pindah ke Modul Ajar Deep Learning
+                        </button>
+                    </div>
+                </div>
+
+                <div class="max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-6">
+                    <!-- Banner Header Perangkat Ajar -->
+                    <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-blue-950 text-white rounded-2xl p-6 shadow-lg border border-indigo-800/60">
+                        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                            <div class="space-y-2 max-w-2xl">
+                                <span class="inline-flex items-center space-x-1.5 bg-amber-400 text-slate-950 font-extrabold px-3 py-0.5 rounded-full text-[11px] uppercase tracking-wider">
+                                    <i class="fas fa-sparkles"></i>
+                                    <span>Otomatisasi Administrasi Kurikulum Merdeka SMP (Fase D)</span>
+                                </span>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-amber-300">
+                                    Generator 6 Perangkat Ajar Lengkap AI
+                                </h2>
+                                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                    Susun dokumen resmi <strong>Analisis CP, Tujuan Pembelajaran (TP), Alur Tujuan Pembelajaran (ATP), Program Tahunan (Prota), Program Semester (Prosem), dan KKTP</strong> lengkap dengan rujukan regulasi SMP Fase D, siap cetak PDF A4 (Portrait/Landscape) dan unduh Word (.doc).
+                                </p>
+                            </div>
+                            <div class="w-full md:w-auto flex flex-col sm:flex-row gap-2.5">
+                                <select id="bankCpSmpSelect" class="bg-slate-800 text-amber-300 border border-slate-600 rounded-xl px-3 py-2.5 text-xs font-bold focus:ring-2 focus:ring-amber-400 outline-none">
+                                    <option value="">-- Pilih Bank Referensi CP SMP (Fase D) --</option>
+                                    <option value="bindo">Bahasa Indonesia (Fase D - BSKAP 032/2024)</option>
+                                    <option value="ipa">Ilmu Pengetahuan Alam / IPA (Fase D)</option>
+                                    <option value="ips">Ilmu Pengetahuan Sosial / IPS (Fase D)</option>
+                                    <option value="matematika">Matematika (Fase D)</option>
+                                    <option value="binggris">Bahasa Inggris (Fase D)</option>
+                                    <option value="informatika">Informatika (Fase D)</option>
+                                    <option value="pancasila">Pendidikan Pancasila (Fase D)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Input Identitas & CP Fase D -->
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <h3 class="text-base font-extrabold text-slate-800 flex items-center">
+                                <i class="fas fa-building text-indigo-600 mr-2"></i>
+                                Data Identitas &amp; Capaian Pembelajaran (CP) Jenjang SMP
+                            </h3>
+                            <span class="text-[11px] text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg font-medium">
+                                Setiap 1x Generate Dokumen menggunakan 1 Kuota Harian ASN
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">Satuan Pendidikan</label>
+                                <input type="text" id="paSchool" value="SMP Negeri 10 Tarakan" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-semibold text-slate-700" readonly>
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">Mata Pelajaran <span class="text-red-500">*</span></label>
+                                <input type="text" id="paSubject" value="Bahasa Indonesia" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">Singkatan Mapel (Kode TP)</label>
+                                <input type="text" id="paSingkatan" value="BIND" placeholder="Contoh: BIND, IPA, MAT" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 font-semibold uppercase focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">Fase / Kelas SMP</label>
+                                <select id="paLevel" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+                                    <option value="Fase D / Kelas VII" selected>Fase D / Kelas VII</option>
+                                    <option value="Fase D / Kelas VIII">Fase D / Kelas VIII</option>
+                                    <option value="Fase D / Kelas IX">Fase D / Kelas IX</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">Tahun Pelajaran</label>
+                                <input type="text" id="paYear" value="2026/2027" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">Alokasi Waktu Total / Tahun</label>
+                                <input type="text" id="paTotalJp" value="180 JP / Tahun" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">JP per Minggu</label>
+                                <input type="text" id="paJpMinggu" value="5 JP/Minggu" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">Tempat &amp; Tanggal TTD</label>
+                                <input type="text" id="paCityDate" value="Tarakan, 14 Juli 2026" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">Nama Guru ASN</label>
+                                <input type="text" id="paTeacher" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-semibold text-slate-700" readonly>
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">NIP Guru ASN</label>
+                                <input type="text" id="paNipTeacher" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-slate-700" readonly>
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">Nama Kepala SMPN 10 Tarakan</label>
+                                <input type="text" id="paPrincipal" value="IBRAHIM, M.Pd." class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">NIP Kepala Sekolah</label>
+                                <input type="text" id="paNipPrincipal" value="197802152008011021" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 font-mono focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-1">
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">
+                                    CP Umum / Rasional Mata Pelajaran (Fase D)
+                                </label>
+                                <textarea id="paCpRasional" rows="4" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 font-medium leading-relaxed focus:ring-2 focus:ring-indigo-500 outline-none">Pada akhir Fase D, peserta didik memiliki kemampuan berbahasa untuk berkomunikasi dan bernalar sesuai dengan tujuan, konteks sosial, akademis, dan dunia kerja. Peserta didik mampu memahami, mengolah, menginterpretasi, dan mengevaluasi berbagai tipe teks tentang topik yang beragam.</textarea>
+                            </div>
+                            <div>
+                                <label class="font-bold text-slate-700 uppercase block mb-1">
+                                    Capaian Pembelajaran (CP) Per Elemen (BSKAP No. 032/H/KR/2024)
+                                </label>
+                                <textarea id="paCpElemen" rows="4" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 font-medium leading-relaxed focus:ring-2 focus:ring-indigo-500 outline-none">Elemen 1 — Menyimak:
+Peserta didik mampu mengevaluasi dan mengkreasi informasi berupa gagasan, pikiran, perasaan, pandangan, arahan atau pesan yang akurat dari menyimak berbagai tipe teks (nonfiksi dan fiksi) dalam bentuk monolog, dialog, dan gelar wicara.
+
+Elemen 2 — Membaca dan Memirsa:
+Peserta didik mampu mengevaluasi informasi berupa gagasan, pikiran, pandangan, arahan atau pesan dari teks deskripsi, laporan, narasi, rekon, eksplanasi, eksposisi dan diskusi dari teks visual dan audiovisual untuk menemukan makna yang tersurat dan tersirat.
+
+Elemen 3 — Berbicara dan Mempresentasikan:
+Peserta didik mampu mengolah dan menyajikan gagasan, pikiran, pandangan, arahan atau pesan untuk tujuan pengajuan usul, perumusan masalah, dan solusi dalam bentuk monolog, dialog, dan gelar wicara secara logis, runtut, kritis, dan kreatif.
+
+Elemen 4 — Menulis:
+Peserta didik mampu menulis gagasan, pikiran, pandangan, arahan atau pesan tertulis untuk berbagai tujuan secara logis, kritis, dan kreatif dalam bentuk teks informasional dan/atau fiksi. Peserta didik mampu menulis teks eksposisi, laporan, dan teks prosedur.</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigasi Tab 6 Dokumen Administrasi -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-tasks text-indigo-600 text-lg"></i>
+                                <h3 class="font-extrabold text-slate-800 text-sm sm:text-base">
+                                    Pilih Jenis Dokumen Perangkat Ajar AI
+                                </h3>
+                            </div>
+                            <button type="button" id="btnGeneratePerangkat" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition flex items-center space-x-2 shadow-md">
+                                <i class="fas fa-magic"></i>
+                                <span id="btnGeneratePerangkatLabel">Generate 1. Analisis CP</span>
+                            </button>
+                        </div>
+
+                        <!-- 6 Tab Buttons -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="perangkatTabGrid">
+                            <button type="button" data-doc="analisis_cp" class="pa-tab-btn flex flex-col items-center text-center p-3 rounded-xl border text-xs font-bold transition-all relative bg-indigo-600 text-white border-indigo-600 shadow-md">
+                                <i class="fas fa-book-open text-base mb-1"></i>
+                                <span>1. Analisis CP</span>
+                            </button>
+                            <button type="button" data-doc="tp" class="pa-tab-btn flex flex-col items-center text-center p-3 rounded-xl border text-xs font-bold transition-all relative bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+                                <i class="fas fa-bullseye text-base mb-1"></i>
+                                <span>2. Tujuan Pemb. (TP)</span>
+                            </button>
+                            <button type="button" data-doc="atp" class="pa-tab-btn flex flex-col items-center text-center p-3 rounded-xl border text-xs font-bold transition-all relative bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+                                <i class="fas fa-project-diagram text-base mb-1"></i>
+                                <span>3. Alur TP (ATP)</span>
+                            </button>
+                            <button type="button" data-doc="prota" class="pa-tab-btn flex flex-col items-center text-center p-3 rounded-xl border text-xs font-bold transition-all relative bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+                                <i class="fas fa-calendar-alt text-base mb-1"></i>
+                                <span>4. Program Tahunan</span>
+                            </button>
+                            <button type="button" data-doc="prosem" class="pa-tab-btn flex flex-col items-center text-center p-3 rounded-xl border text-xs font-bold transition-all relative bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+                                <i class="fas fa-table text-base mb-1"></i>
+                                <span>5. Program Semester</span>
+                            </button>
+                            <button type="button" data-doc="kktp" class="pa-tab-btn flex flex-col items-center text-center p-3 rounded-xl border text-xs font-bold transition-all relative bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+                                <i class="fas fa-award text-base mb-1"></i>
+                                <span>6. KKTP</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Preview & Export Perangkat Ajar -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden mb-8">
+                        <div class="p-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-file-alt text-amber-400"></i>
+                                <span id="perangkatActiveFullTitle" class="font-extrabold text-xs sm:text-sm text-amber-300">
+                                    1. Analisis Capaian Pembelajaran (CP) — Jenjang SMP Fase D
+                                </span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button type="button" id="btnPrintPerangkat" class="hidden bg-blue-600 hover:bg-blue-500 text-white font-bold px-3.5 py-2 rounded-lg text-xs transition flex items-center space-x-1.5">
+                                    <i class="fas fa-print"></i>
+                                    <span>Cetak PDF (A4)</span>
+                                </button>
+                                <button type="button" id="btnDownloadPerangkatWord" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-lg text-xs transition flex items-center space-x-1.5">
+                                    <i class="fas fa-file-word"></i>
+                                    <span>Unduh Word (.doc)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-6 bg-slate-100 min-h-[380px] relative flex flex-col items-center justify-center">
+                            <!-- Loading Perangkat Ajar -->
+                            <div id="perangkatLoadingState" class="hidden absolute inset-0 bg-white/95 backdrop-blur-xs flex flex-col items-center justify-center z-10 p-6 text-center">
+                                <div class="loader mb-4"></div>
+                                <p id="perangkatLoadingTitle" class="text-indigo-900 font-bold text-base sm:text-lg">AI sedang menyusun Dokumen Perangkat Ajar SMP...</p>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-md">Menyelaraskan Capaian Pembelajaran Fase D (BSKAP No. 032/H/KR/2024), Kata Kerja Operasional (KKO) Bloom, 8 Dimensi Profil Lulusan, dan format standar administrasi SMP Negeri 10 Tarakan.</p>
+                            </div>
+
+                            <!-- Empty State Perangkat Ajar -->
+                            <div id="perangkatEmptyState" class="flex flex-col items-center justify-center text-center py-12 px-4 max-w-md">
+                                <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mb-4 text-2xl shadow-xs">
+                                    <i class="fas fa-file-contract"></i>
+                                </div>
+                                <h4 id="perangkatEmptyTitle" class="font-extrabold text-slate-800 text-base">Belum ada dokumen 1. Analisis CP</h4>
+                                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                                    Pastikan Mata Pelajaran dan Capaian Pembelajaran (CP) di atas sudah sesuai (atau pilih dari Bank Referensi CP SMP), lalu klik tombol <strong>Generate</strong>.
+                                </p>
+                                <button type="button" id="btnStartPerangkatEmpty" class="mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow-md transition flex items-center space-x-2">
+                                    <i class="fas fa-sparkles"></i>
+                                    <span id="perangkatEmptyBtnLabel">Mulai Generate 1. Analisis CP</span>
+                                </button>
+                            </div>
+
+                            <!-- Rendered HTML Output Perangkat Ajar -->
+                            <div id="perangkatPaperView" class="hidden w-full max-w-5xl bg-white text-slate-900 p-6 sm:p-10 rounded-xl shadow-md border border-slate-300 overflow-x-auto">
+                                <div id="perangkat-preview-content" class="w-full leading-relaxed text-sm"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =====================================================================
+            // 1. KONFIGURASI SEKOLAH & MANAJEMEN KUOTA HARIAN ASN
+            // =====================================================================
+            const defaultApiKey = ""; // Disediakan otomatis oleh environment runtime
+            const KODE_SEKOLAH_RESMI = "SMPN10TRK";
+            const MAX_KUOTA_HARIAN = 3;
+
+            let currentUser = null;
+            let generatedMarkdown = "";
+            let isModulFormExpanded = true;
+            let activePerangkatDoc = "analisis_cp";
+
+            const generatedPerangkatDocs = {
+                analisis_cp: "",
+                tp: "",
+                atp: "",
+                prota: "",
+                prosem: "",
+                kktp: ""
+            };
+
+            const perangkatMetaMap = {
+                analisis_cp: { short: "1. Analisis CP", full: "1. Analisis Capaian Pembelajaran (CP) — Jenjang SMP Fase D", orientation: "portrait" },
+                tp: { short: "2. Tujuan Pemb. (TP)", full: "2. Tujuan Pembelajaran (TP) — Jenjang SMP Fase D", orientation: "portrait" },
+                atp: { short: "3. Alur TP (ATP)", full: "3. Alur Tujuan Pembelajaran (ATP) — Jenjang SMP Fase D", orientation: "landscape" },
+                prota: { short: "4. Program Tahunan", full: "4. Program Tahunan (Prota) — Jenjang SMP Fase D", orientation: "portrait" },
+                prosem: { short: "5. Program Semester", full: "5. Program Semester (Prosem) — Jenjang SMP Fase D", orientation: "landscape" },
+                kktp: { short: "6. KKTP", full: "6. Kriteria Ketercapaian Tujuan Pembelajaran (KKTP) — SMP Fase D", orientation: "landscape" }
+            };
+
+            function getTodayKey() {
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, "0");
+                const day = String(now.getDate()).padStart(2, "0");
+                return `${year}-${month}-${day}`;
+            }
+
+            function showToast(message, type) {
+                const toastType = type || "error";
+                const box = document.getElementById("toastBox");
+                const text = document.getElementById("toastText");
+                const icon = document.getElementById("toastIcon");
+                if (!box || !text || !icon) return;
+
+                text.textContent = message;
+                if (toastType === "success") {
+                    box.className = "fixed top-5 right-5 z-50 max-w-sm bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transition-all duration-300";
+                    icon.className = "fas fa-check-circle text-lg";
+                } else if (toastType === "info") {
+                    box.className = "fixed top-5 right-5 z-50 max-w-sm bg-blue-600 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transition-all duration-300";
+                    icon.className = "fas fa-info-circle text-lg";
+                } else {
+                    box.className = "fixed top-5 right-5 z-50 max-w-sm bg-red-600 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transition-all duration-300";
+                    icon.className = "fas fa-exclamation-circle text-lg";
+                }
+
+                box.classList.remove("hidden");
+                setTimeout(function () {
+                    box.classList.add("hidden");
+                }, 4500);
+            }
+
+            function getQuotaInfo(nip) {
+                const today = getTodayKey();
+                const storageKey = `smpn10trk_quota_${nip}`;
+                let record = { date: today, used: 0 };
+                try {
+                    const raw = localStorage.getItem(storageKey);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && parsed.date === today) {
+                            record = parsed;
+                        } else {
+                            localStorage.setItem(storageKey, JSON.stringify(record));
+                        }
+                    }
+                } catch (e) {
+                    console.warn("Storage warning:", e);
+                }
+                return record;
+            }
+
+            function incrementQuotaUsage(nip) {
+                const today = getTodayKey();
+                const storageKey = `smpn10trk_quota_${nip}`;
+                const record = getQuotaInfo(nip);
+                record.date = today;
+                record.used += 1;
+                try {
+                    localStorage.setItem(storageKey, JSON.stringify(record));
+                } catch (e) {
+                    console.warn("Storage warning:", e);
+                }
+                updateQuotaUI();
+            }
+
+            function updateQuotaUI() {
+                if (!currentUser) return;
+                const badge = document.getElementById("quotaBadge");
+                const text = document.getElementById("quotaText");
+                const dashQuotaBig = document.getElementById("dashQuotaBig");
+                const btnSubmit = document.getElementById("btnSubmit");
+                const btnGenPerangkat = document.getElementById("btnGeneratePerangkat");
+
+                if (currentUser.customApiKey && currentUser.customApiKey.trim() !== "") {
+                    badge.className = "flex items-center space-x-2 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-xl";
+                    text.className = "text-blue-700 font-bold";
+                    text.textContent = "API Pribadi (Bebas Kuota)";
+                    if (dashQuotaBig) dashQuotaBig.textContent = "API Pribadi (Bebas Kuota)";
+                    return;
+                }
+
+                const record = getQuotaInfo(currentUser.nip);
+                const remaining = Math.max(0, MAX_KUOTA_HARIAN - record.used);
+
+                if (remaining > 0) {
+                    badge.className = "flex items-center space-x-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl";
+                    text.className = "text-emerald-700 font-bold";
+                    text.textContent = `${remaining} / ${MAX_KUOTA_HARIAN} Tersisa`;
+                    if (dashQuotaBig) dashQuotaBig.textContent = `${remaining} / ${MAX_KUOTA_HARIAN} Tersisa`;
+                    if (btnSubmit) {
+                        btnSubmit.disabled = false;
+                        btnSubmit.classList.remove("opacity-50", "cursor-not-allowed");
+                    }
+                    if (btnGenPerangkat) {
+                        btnGenPerangkat.disabled = false;
+                        btnGenPerangkat.classList.remove("opacity-50", "cursor-not-allowed");
+                    }
+                } else {
+                    badge.className = "flex items-center space-x-2 bg-red-50 border border-red-200 px-3 py-1.5 rounded-xl";
+                    text.className = "text-red-700 font-bold";
+                    text.textContent = `0 / ${MAX_KUOTA_HARIAN} (Habis Hari Ini)`;
+                    if (dashQuotaBig) dashQuotaBig.textContent = `0 / ${MAX_KUOTA_HARIAN} (Habis)`;
+                    if (btnSubmit) {
+                        btnSubmit.disabled = true;
+                        btnSubmit.classList.add("opacity-50", "cursor-not-allowed");
+                    }
+                    if (btnGenPerangkat) {
+                        btnGenPerangkat.disabled = true;
+                        btnGenPerangkat.classList.add("opacity-50", "cursor-not-allowed");
+                    }
+                }
+            }
+
+            // =====================================================================
+            // 2. LOGIKA LOGIN & NAVIGASI WORKSPACE
+            // =====================================================================
+            function switchWorkspace(target) {
+                const views = {
+                    dashboard: document.getElementById("viewDashboard"),
+                    modul: document.getElementById("viewModul"),
+                    perangkat: document.getElementById("viewPerangkat")
+                };
+                const btns = {
+                    dashboard: document.getElementById("navDashboardBtn"),
+                    modul: document.getElementById("navModulBtn"),
+                    perangkat: document.getElementById("navPerangkatBtn")
+                };
+
+                Object.keys(views).forEach(function (key) {
+                    if (views[key]) {
+                        if (key === target) {
+                            views[key].classList.remove("hidden");
+                        } else {
+                            views[key].classList.add("hidden");
+                        }
+                    }
+                    if (btns[key]) {
+                        if (key === target) {
+                            btns[key].className = "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 bg-white text-blue-700 shadow-xs";
+                        } else {
+                            btns[key].className = "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 text-slate-600 hover:text-slate-900";
+                        }
+                    }
+                });
+                updateQuotaUI();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            function enterWorkspace() {
+                if (!currentUser) return;
+                document.getElementById("loginSection").classList.add("hidden");
+                document.getElementById("appSection").classList.remove("hidden");
+
+                document.getElementById("headerGuruNama").textContent = currentUser.nama;
+                document.getElementById("headerGuruNip").textContent = `${currentUser.status} • NIP. ${currentUser.nip}`;
+                document.getElementById("dashGuruNama").textContent = currentUser.nama;
+                document.getElementById("formGuruNama").value = currentUser.nama;
+                document.getElementById("formGuruNip").value = `NIP. ${currentUser.nip}`;
+                document.getElementById("paTeacher").value = currentUser.nama;
+                document.getElementById("paNipTeacher").value = currentUser.nip;
+
+                switchWorkspace("dashboard");
+                updateQuotaUI();
+            }
+
+            function toggleModulForm(forceState) {
+                const body = document.getElementById("modulFormBody");
+                const icon = document.getElementById("toggleModulFormIcon");
+                const text = document.getElementById("toggleModulFormText");
+                if (!body || !icon || !text) return;
+
+                isModulFormExpanded = typeof forceState === "boolean" ? forceState : !isModulFormExpanded;
+                if (isModulFormExpanded) {
+                    body.classList.remove("hidden");
+                    icon.className = "fas fa-chevron-up";
+                    text.textContent = "Sembunyikan Form";
+                } else {
+                    body.classList.add("hidden");
+                    icon.className = "fas fa-chevron-down";
+                    text.textContent = "Tampilkan Form";
+                }
+            }
+
+            // =====================================================================
+            // 3. BANK REFERENSI CP SMP FASE D (BSKAP NO. 032/H/KR/2024)
+            // =====================================================================
+            const referensiSmpFaseD = {
+                ipa: {
+                    kelas: "VII (Tujuh)",
+                    mapel: "Ilmu Pengetahuan Alam (IPA)",
+                    topik: "Ekosistem Pesisir & Hutan Mangrove",
+                    subtopik: "Interaksi Makhluk Hidup dan Konservasi Bekantan di Kota Tarakan",
+                    waktu: "6 JP (3 x 40 menit) - 3 Pertemuan",
+                    model: "Problem Based Learning (PBL) & Observasi Lapangan",
+                    cp: "Pada akhir Fase D, peserta didik mampu mengidentifikasi interaksi antar makhluk hidup dan lingkungannya, serta dapat merancang upaya-upaya mencegah dan mengatasi pencemaran dan perubahan iklim.",
+                    tujuan: "Peserta didik mampu menganalisis komponen biotik dan abiotik pada ekosistem hutan mangrove di Kota Tarakan, mengevaluasi dampak sampah plastik pesisir terhadap kelestarian habitat Bekantan (Nasalis larvatus), serta merancang poster/kampanye solusi pelestarian lingkungan secara kolaboratif.",
+                    karakteristik: "Murid SMP kelas VII memiliki rasa ingin tahu tinggi terhadap lingkungan pesisir sekitar Kota Tarakan, gaya belajar dominan visual-kinestetik, senang bekerja dalam kelompok kecil, namun memerlukan bimbingan dalam menyusun argumen ilmiah berbasis data.",
+                    sarpras: "LCD Proyektor, Video Dokumenter Kawasan Konservasi Mangrove & Bekantan (KKMB) Tarakan, Kartu Ekosistem, LKPD Investigasi, Kertas Plano & Spidol Warna."
+                },
+                ips: {
+                    kelas: "VIII (Delapan)",
+                    mapel: "Ilmu Pengetahuan Sosial (IPS)",
+                    topik: "Kondisi Geografis dan Pelestarian Sumber Daya Alam",
+                    subtopik: "Potensi Kemaritiman & Perdagangan Wilayah Perbatasan Kalimantan Utara",
+                    waktu: "6 JP (3 x 40 menit) - 3 Pertemuan",
+                    model: "Project Based Learning (PjBL) & Diskusi Kelompok",
+                    cp: "Pada akhir Fase D, peserta didik memahami keberagaman kondisi geografis Indonesia, konektivitas antarruang terhadap upaya pemanfaatan dan pelestarian potensi sumber daya alam, serta faktor aktivitas manusia terhadap perubahan iklim.",
+                    tujuan: "Peserta didik mampu menganalisis letak strategis Pulau Tarakan sebagai pusat distribusi maritim di Kalimantan Utara, mengidentifikasi potensi sumber daya kelautan lokal, serta menyusun gagasan ekonomi kreatif berkelanjutan bagi masyarakat pesisir.",
+                    karakteristik: "Murid kelas VIII aktif berdiskusi mengenai isu sosial di sekitar tempat tinggal, memiliki kemampuan literasi digital yang cukup baik, serta membutuhkan tantangan berpikir kritis untuk menghubungkan fenomena lokal dengan ekonomi regional.",
+                    sarpras: "Peta Digital Kalimantan Utara, LCD Proyektor, Artikel Berita Ekonomi Maritim Tarakan, LKPD Studi Kasus, Lembar Rubrik Presentasi."
+                },
+                binggris: {
+                    kelas: "VII (Tujuh)",
+                    mapel: "Bahasa Inggris",
+                    topik: "Descriptive Text: My Pride, My Hometown",
+                    subtopik: "Describing Local Tourism & Endemic Animals of Tarakan",
+                    waktu: "6 JP (3 x 40 menit) - 3 Pertemuan",
+                    model: "Genre-Based Approach (GBA) & Cooperative Learning",
+                    cp: "Pada akhir Fase D, peserta didik menggunakan teks lisan, tulisan dan visual dalam bahasa Inggris untuk berinteraksi dan berkomunikasi dalam konteks yang lebih beragam serta memahami struktur teks deskriptif sederhana.",
+                    tujuan: "Peserta didik mampu mengidentifikasi fungsi sosial, struktur teks (identification & description), dan unsur kebahasaan (Simple Present Tense & Adjectives) dari teks deskriptif, serta menyusun dan mempresentasikan brosur wisata lokal Kota Tarakan secara percaya diri.",
+                    karakteristik: "Kemampuan kosakata bahasa Inggris murid bervariasi (heterogen), sebagian murid masih malu berbicara di depan kelas sehingga membutuhkan aktivitas bermain peran yang menyenangkan (Joyful) dan dukungan visual.",
+                    sarpras: "LCD Proyektor, Kartu Gambar Wisata Tarakan (Pantai Amal, KKMB, Museum Perang Dunia II), Kamus Digital/Cetak, Slide Interaktif, LKPD Terdiferensiasi."
+                }
+            };
+
+            const bankCpSmpFaseD = {
+                bindo: {
+                    subject: "Bahasa Indonesia",
+                    singkatan: "BIND",
+                    totalJp: "180 JP / Tahun",
+                    jpMinggu: "5 JP/Minggu",
+                    rasional: "Pada akhir Fase D (SMP Kelas VII-IX), peserta didik memiliki kemampuan berbahasa untuk berkomunikasi dan bernalar sesuai dengan tujuan, konteks sosial, akademis, dan dunia kerja. Peserta didik mampu memahami, mengolah, menginterpretasi, dan mengevaluasi berbagai tipe teks tentang topik yang beragam serta mengkreasi gagasan secara logis, kritis, dan kreatif.",
+                    elemen: "Elemen 1 — Menyimak:\nPeserta didik mampu menganalisis dan memaknai informasi berupa gagasan, pikiran, perasaan, pandangan, arahan atau pesan yang tepat dari berbagai tipe teks (nonfiksi dan fiksi) audiovisual dan aural dalam bentuk monolog, dialog, dan gelar wicara.\n\nElemen 2 — Membaca dan Memirsa:\nPeserta didik memahami informasi berupa gagasan, pikiran, pandangan, arahan atau pesan dari berbagai jenis teks misalnya teks deskripsi, narasi, puisi, eksplanasi dan eksposisi dari teks visual dan audiovisual untuk menemukan makna yang tersurat dan tersirat.\n\nElemen 3 — Berbicara dan Mempresentasikan:\nPeserta didik mampu menyampaikan gagasan, pikiran, pandangan, arahan atau pesan untuk tujuan pengajuan usul, pemecahan masalah, dan pemberian solusi secara lisan dalam bentuk monolog dan dialog logis, kritis, dan kreatif.\n\nElemen 4 — Menulis:\nPeserta didik mampu menulis gagasan, pikiran, pandangan, arahan atau pesan tertulis untuk berbagai tujuan secara logis, kritis, dan kreatif dalam bentuk teks informasional dan fiksi (deskripsi, laporan hasil observasi, prosedur, eksplanasi, dan persuasi)."
+                },
+                ipa: {
+                    subject: "Ilmu Pengetahuan Alam (IPA)",
+                    singkatan: "IPA",
+                    totalJp: "180 JP / Tahun",
+                    jpMinggu: "5 JP/Minggu",
+                    rasional: "Pada akhir Fase D, peserta didik mampu melakukan klasifikasi makhluk hidup dan benda berdasarkan karakteristik yang diamati, mengidentifikasi sifat dan karakteristik zat, membedakan perubahan fisik dan kimia serta memisahkan campuran sederhana, serta menganalisis interaksi antar makhluk hidup dan lingkungannya (termasuk ekosistem pesisir & mangrove) dalam merancang upaya mitigasi perubahan iklim.",
+                    elemen: "Elemen 1 — Pemahaman IPA:\nPeserta didik mampu mendeskripsikan atom dan senyawa sebagai unit terkecil penyusun materi serta sel sebagai unit terkecil penyusun makhluk hidup; mengidentifikasi sistem organisasi kehidupan, fungsi organ tubuh manusia, interaksi makhluk hidup dan lingkungannya, gerak dan gaya, usaha dan energi, suhu dan kalor, gelombang, serta sistem tata surya dan mitigasi bencana.\n\nElemen 2 — Keterampilan Proses:\nMengamati fenomena ilmiah; mempertanyakan dan memprediksi berdasarkan pengetahuan ilmiah; merencanakan dan melakukan penyelidikan (eksperimen/observasi lapangan); memproses, menganalisis data dan informasi; mengevaluasi dan refleksi; serta mengomunikasikan hasil penyelidikan secara utuh yang ditunjang dengan argumen ilmiah."
+                },
+                ips: {
+                    subject: "Ilmu Pengetahuan Sosial (IPS)",
+                    singkatan: "IPS",
+                    totalJp: "144 JP / Tahun",
+                    jpMinggu: "4 JP/Minggu",
+                    rasional: "Pada akhir Fase D, peserta didik memahami realitas kehidupan manusia dalam ruang dan waktu pada bidang sosial, budaya, dan ekonomi sehingga memiliki kesadaran akan keberadaan diri dalam berinteraksi dengan lingkungan lokal (Kota Tarakan & Kalimantan Utara), nasional, dan global.",
+                    elemen: "Elemen 1 — Pemahaman Konsep:\nPeserta didik memahami keberagaman kondisi geografis Indonesia, konektivitas antarruang terhadap upaya pemanfaatan dan pelestarian potensi sumber daya alam, faktor aktivitas manusia terhadap perubahan iklim, dampak positif dan negatif interaksi sosial, upaya masyarakat memenuhi kebutuhan hidup (kegiatan ekonomi, literasi finansial), serta perkembangan sejarah peradaban Nusantara.\n\nElemen 2 — Keterampilan Proses:\nMengamati fenomena sosial-ekonomi; menanya dan merumuskan masalah; mengumpulkan informasi dari sumber primer/sekunder; mengolah dan menganalisis informasi secara kritis; menarik kesimpulan; serta mengomunikasikan hasil kajian dalam bentuk laporan, infografis, atau presentasi."
+                },
+                matematika: {
+                    subject: "Matematika",
+                    singkatan: "MAT",
+                    totalJp: "180 JP / Tahun",
+                    jpMinggu: "5 JP/Minggu",
+                    rasional: "Pada akhir Fase D, peserta didik dapat menyelesaikan masalah kontekstual dengan menggunakan konsep-konsep dan keterampilan matematika yang dipelajari pada fase ini meliputi bilangan bulat dan rasional, aljabar, pengukuran, geometri bangun datar dan ruang, serta analisis data dan peluang.",
+                    elemen: "Elemen 1 — Bilangan:\nMembaca, menulis, membandingkan, dan melakukan operasi aritmetika pada bilangan bulat, bilangan rasional dan irasional, bilangan desimal, bilangan berpangkat bulat dan akar, serta menerapkan faktorisasi prima dan rasio dalam pemecahan masalah.\n\nElemen 2 — Aljabar:\nMengenali, memprediksi dan menggeneralisasi pola dalam bentuk susunan benda dan bilangan; menyelesaikan persamaan dan pertidaksamaan linear satu variabel, sistem persamaan linear dua variabel (SPLDV), serta memahami relasi dan fungsi.\n\nElemen 3 — Pengukuran & Geometri:\nMenjelaskan cara menentukan luas lingkaran dan menyelesaikan masalah terkait; menentukan luas permukaan dan volume bangun ruang (prisma, tabung, bola, limas, kerucut); menggunakan hubungan antar-sudut, teorema Pythagoras, serta transformasi geometri.\n\nElemen 4 — Analisis Data dan Peluang:\nMerumuskan pertanyaan, mengumpulkan, menyajikan, dan menganalisis data dalam bentuk diagram batang dan lingkaran; menentukan ukuran pemusatan data (mean, median, modus) serta peluang empirik dan teoretik."
+                },
+                binggris: {
+                    subject: "Bahasa Inggris",
+                    singkatan: "BING",
+                    totalJp: "144 JP / Tahun",
+                    jpMinggu: "4 JP/Minggu",
+                    rasional: "Pada akhir Fase D, peserta didik menggunakan teks lisan, tulisan, dan visual dalam berbagai jenis teks (descriptive, recount, narrative, procedure, report) untuk berinteraksi dan berkomunikasi dalam konteks yang lebih beragam serta dalam situasi formal dan informal menggunakan bahasa Inggris yang berterima.",
+                    elemen: "Elemen 1 — Menyimak - Berbicara (Listening - Speaking):\nPeserta didik menggunakan bahasa Inggris untuk berinteraksi dan saling bertukar ide, pengalaman, minat, pendapat dan pandangan dengan guru, teman sebaya dan orang lain dalam berbagai macam konteks familiar yang formal dan informal.\n\nElemen 2 — Membaca - Memirsa (Reading - Viewing):\nPeserta didik membaca dan merespons teks familiar dan tidak familiar yang mengandung struktur yang telah dipelajari dan kosakata yang familiar secara mandiri untuk mencari dan mengevaluasi ide utama dan informasi spesifik.\n\nElemen 3 — Menulis - Mempresentasikan (Writing - Presenting):\nPeserta didik mengomunikasikan ide dan pengalaman mereka melalui paragraf sederhana dan terstruktur, menunjukkan perkembangan dalam penggunaan kosakata spesifik dan struktur kalimat sederhana (Descriptive, Recount, Narrative, Procedure, Report)."
+                },
+                informatika: {
+                    subject: "Informatika",
+                    singkatan: "INF",
+                    totalJp: "108 JP / Tahun",
+                    jpMinggu: "3 JP/Minggu",
+                    rasional: "Pada akhir Fase D, peserta didik mampu menerapkan berpikir komputasional secara mandiri dalam menyelesaikan persoalan dengan data diskrit bervolume kecil dan mendisposisikan berpikir komputasional dalam bidang lain, memanfaatkan aplikasi perkantoran, memahami sistem komputer, jaringan internet, analisis data, algoritma pemrograman visual, serta dampak sosial informatika.",
+                    elemen: "Elemen 1 — Berpikir Komputasional (BK):\nMenerapkan berpikir komputasional (dekomposisi, pengenalan pola, abstraksi, algoritma) untuk menghasilkan beberapa solusi dari persoalan dengan data diskrit bervolume kecil.\n\nElemen 2 — Teknologi Informasi dan Komunikasi (TIK) & Sistem Komputer:\nMemanfaatkan aplikasi surel, peramban, dan aplikasi perkantoran (pengolah kata, angka, presentasi) secara terpadu; menjelaskan fungsi komponen perangkat keras, sistem operasi, dan mekanisme jaringan internet.\n\nElemen 3 — Analisis Data, Algoritma Pemrograman & Dampak Sosial Informatika:\nMengolah dan memvisualisasikan sekumpulan data sederhana; menulis program visual terstruktur; serta memahami keamanan data pribadi, etika digital, dan pencegahan perundungan siber (cyberbullying)."
+                },
+                pancasila: {
+                    subject: "Pendidikan Pancasila",
+                    singkatan: "PPKN",
+                    totalJp: "108 JP / Tahun",
+                    jpMinggu: "3 JP/Minggu",
+                    rasional: "Pada akhir Fase D, peserta didik memahami sejarah kelahiran Pancasila, menerapkan nilai-nilai Pancasila dalam kehidupan bermasyarakat, mematuhi norma dan aturan UUD NRI Tahun 1945, merawat kebinekaan budaya Indonesia, serta menjaga keutuhan wilayah Negara Kesatuan Republik Indonesia (NKRI) termasuk wilayah perbatasan dan pesisir.",
+                    elemen: "Elemen 1 — Pancasila:\nMemahami sejarah kelahiran Pancasila; memahami kedudukan Pancasila sebagai dasar negara, pandangan hidup bangsa, dan ideologi negara; serta menerapkan nilai-nilai Pancasila dalam kehidupan sehari-hari.\n\nElemen 2 — Undang-Undang Dasar Negara Republik Indonesia Tahun 1945:\nMenerapkan norma dan aturan; menerapkan hak dan kewajiban sebagai warga negara; memahami sejarah, fungsi, dan kedudukan UUD NRI Tahun 1945 sebagai norma dan aturan bernegara.\n\nElemen 3 — Bhinneka Tunggal Ika & Negara Kesatuan Republik Indonesia (NKRI):\nMengidentifikasi keberagaman suku, agama, ras, dan antargolongan dalam bingkai Bhinneka Tunggal Ika; serta mengidentifikasi wilayah Negara Kesatuan Republik Indonesia sebagai satu kesatuan utuh dan wawasan nusantara."
+                }
+            };
+
+            // =====================================================================
+            // 4. PEMANGGILAN GEMINI API DENGAN RETRY EKSPONENSIAL
+            // =====================================================================
+            async function fetchWithRetry(promptText, systemInstructionText, apiKeyToUse, retries) {
+                const maxRetries = retries || 4;
+                const delays = [1500, 3000, 6000, 10000];
+                const payload = {
+                    contents: [{ parts: [{ text: promptText }] }],
+                    systemInstruction: { parts: [{ text: systemInstructionText }] }
+                };
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKeyToUse)}`;
+
+                for (let i = 0; i < maxRetries; i++) {
+                    try {
+                        const response = await fetch(url, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            let errDetail = `HTTP ${response.status}`;
+                            try {
+                                const errJson = await response.json();
+                                if (errJson.error && errJson.error.message) {
+                                    errDetail = errJson.error.message;
+                                }
+                            } catch (_) {}
+                            throw new Error(errDetail);
+                        }
+
+                        const result = await response.json();
+                        if (result.candidates && result.candidates[0]?.content?.parts?.[0]?.text) {
+                            return result.candidates[0].content.parts[0].text;
+                        } else {
+                            throw new Error("Respons dari server AI kosong atau tidak sesuai format.");
+                        }
+                    } catch (error) {
+                        if (i === maxRetries - 1) throw error;
+                        await new Promise(function (resolve) {
+                            setTimeout(resolve, delays[i]);
+                        });
+                    }
+                }
+            }
+
+            // =====================================================================
+            // 5. LOGIKA GENERATOR MODUL AJAR DEEP LEARNING
+            // =====================================================================
+            async function handleModulSubmit(e) {
+                e.preventDefault();
+                if (!currentUser) {
+                    showToast("Sesi login tidak ditemukan. Silakan masuk kembali.");
+                    return;
+                }
+
+                const hasCustomKey = currentUser.customApiKey && currentUser.customApiKey.trim() !== "";
+                if (!hasCustomKey) {
+                    const quota = getQuotaInfo(currentUser.nip);
+                    if (quota.used >= MAX_KUOTA_HARIAN) {
+                        showToast(`Batas kuota harian Anda (${MAX_KUOTA_HARIAN}x generate) telah tercapai. Silakan coba lagi besok atau gunakan API Key pribadi.`);
+                        updateQuotaUI();
+                        return;
+                    }
+                }
+
+                const data = {
+                    sekolah: "SMP Negeri 10 Tarakan",
+                    kota: "Tarakan",
+                    guruNama: currentUser.nama,
+                    guruNip: currentUser.nip,
+                    guruStatus: currentUser.status,
+                    kepsekNama: document.getElementById("kepsekNama").value.trim() || "IBRAHIM, M.Pd.",
+                    kepsekNip: document.getElementById("kepsekNip").value.trim() || "197802152008011021",
+                    tahunAjaran: document.getElementById("tahunAjaran").value,
+                    jenjang: document.getElementById("jenjang").value,
+                    fase: document.getElementById("fase").value,
+                    kelas: document.getElementById("kelas").value,
+                    mapel: document.getElementById("mapel").value,
+                    topik: document.getElementById("topik").value,
+                    subtopik: document.getElementById("subtopik").value,
+                    waktu: document.getElementById("waktu").value,
+                    model: document.getElementById("model").value,
+                    cpRujukan: document.getElementById("cpRujukan").value,
+                    tujuan: document.getElementById("tujuan").value,
+                    karakteristik: document.getElementById("karakteristik").value,
+                    sarpras: document.getElementById("sarpras").value,
+                    pendekatan: document.getElementById("pendekatan").value
+                };
+
+                const prompt = `Bertindaklah sebagai Tim Ahli Kurikulum Nasional Indonesia khusus Jenjang Sekolah Menengah Pertama (SMP/MTs - Fase D) yang terdiri dari:
+- Pengembang Kurikulum SMP Kemendikdasmen / Kemendikbudristek
+- Ahli Pembelajaran Mendalam (Deep Learning: Mindful, Meaningful, Joyful)
+- Pengawas Sekolah Menengah Pertama
+- Guru Penggerak & Praktisi Pembelajaran Berdiferensiasi
+- Ahli Asesmen Autentik & Literasi-Numerasi SMP
+
+Susunlah MODUL AJAR PEMBELAJARAN MENDALAM (DEEP LEARNING) yang sangat komprehensif, kaya referensi akademik, kontekstual untuk siswa SMP, dan siap digunakan di kelas tanpa revisi.
+
+═══════════════════════════════════
+DATA IDENTITAS & KURIKULUM
+═══════════════════════════════════
+Satuan Pendidikan : ${data.sekolah} (Kota Tarakan, Kalimantan Utara)
+Nama Penyusun : ${data.guruNama} (${data.guruStatus})
+NIP Penyusun : ${data.guruNip}
+Tahun Pelajaran : ${data.tahunAjaran}
+Jenjang / Fase : ${data.jenjang} / ${data.fase}
+Kelas : ${data.kelas}
+Mata Pelajaran : ${data.mapel}
+Bab / Topik Utama : ${data.topik}
+Sub Topik : ${data.subtopik}
+Alokasi Waktu : ${data.waktu}
+Model Pembelajaran : ${data.model}
+Pendekatan Utama : ${data.pendekatan}
+
+Capaian Pembelajaran (CP) Fase D Rujukan:
+${data.cpRujukan}
+
+Tujuan Pembelajaran (TP):
+${data.tujuan}
+
+Karakteristik Peserta Didik SMP:
+${data.karakteristik}
+
+Sarana dan Prasarana:
+${data.sarpras}
+
+═══════════════════════════════════
+STRUKTUR WAJIB MODUL AJAR (OUTPUT MARKDOWN + HTML KHUSUS)
+═══════════════════════════════════
+
+1. COVER MODUL (Halaman 1 Tersendiri — WAJIB PERSIS MENGIKUTI FORMAT BERIKUT)
+Bungkus seluruh teks cover dengan tag <div align="center"> agar rata tengah sempurna. Susun elemen-elemen berikut secara berurutan:
+<div align="center">
+<img src="https://lh3.googleusercontent.com/d/1i82llPU1_OoXCVIVQKOHVrRNkV1Cc5Ho" alt="Logo SMP Negeri 10 Tarakan" width="125" height="125" /><br><br>
+<h1 style="margin: 0; font-size: 18pt; color: #1e3a8a; letter-spacing: 0.5px;">MODUL AJAR PEMBELAJARAN MENDALAM<br>(DEEP LEARNING)</h1>
+<p style="margin: 6px 0 18px 0; font-weight: bold; font-size: 11pt; color: #334155;">KURIKULUM NASIONAL - JENJANG SMP (FASE D)</p>
+<p style="margin: 14px 0 4px 0; font-size: 15pt; font-weight: 800; color: #0f172a; text-transform: uppercase;">${data.topik}</p>
+<p style="margin: 0 0 14px 0; font-size: 11pt; font-style: italic; color: #334155;">${data.subtopik}</p>
+<p style="margin: 8px 0 18px 0; font-size: 12pt; font-weight: bold; color: #1e3a8a;">SMP NEGERI 10 TARAKAN</p>
+
+| Keterangan | Detail |
+| :--- | :--- |
+| **Mata Pelajaran** | ${data.mapel} |
+| **Kelas / Fase** | ${data.kelas} / ${data.fase} |
+| **Alokasi Waktu** | ${data.waktu} |
+
+<br>
+<p style="margin: 14px 0 4px 0; font-size: 11pt;"><b>Disusun Oleh:</b></p>
+<p style="margin: 0; font-size: 12pt; font-weight: bold; color: #0f172a;">${data.guruNama}</p>
+<p style="margin: 2px 0 22px 0; font-size: 11pt; color: #334155;">NIP. ${data.guruNip}</p>
+<p style="margin: 12px 0 2px 0; font-size: 11pt; font-weight: bold; color: #0f172a;">SATUAN PENDIDIKAN</p>
+<p style="margin: 0 0 2px 0; font-size: 12pt; font-weight: bold; color: #1e3a8a;">SMP NEGERI 10 TARAKAN</p>
+<p style="margin: 0 0 24px 0; font-size: 11pt; font-weight: bold; color: #0f172a;">TAHUN PELAJARAN ${data.tahunAjaran}</p>
+<p style="margin: 16px 0 0 0; font-size: 10pt; font-style: italic; color: #475569;">"Mewujudkan Pembelajaran Berkesadaran (Mindful), Bermakna (Meaningful), dan<br>Menggembirakan (Joyful) untuk Generasi Emas Indonesia"</p>
+</div>
+<div class="page-break" style="page-break-after: always;"></div>
+
+2. A. INFORMASI UMUM & RUJUKAN KURIKULUM SMP (FASE D)
+- Tabel Identitas Lengkap Modul (Sekolah, Penyusun, NIP, Mata Pelajaran, Fase D, Kelas, Alokasi Waktu, Kompetensi Awal Prasyarat Siswa SMP).
+- Kutipan dan Analisis Capaian Pembelajaran (CP) Fase D sesuai Keputusan Kepala BSKAP No. 032/H/KR/2024 yang relevan dengan topik ini.
+- Integrasi Keterampilan Abad 21 (4C: Critical Thinking, Creativity, Collaboration, Communication) serta Literasi & Numerasi SMP.
+
+3. B. IDENTIFIKASI KESIAPAN MURID & PEMETAAN DIFERENSIASI
+- **Asesmen Diagnostik Awal (Kognitif & Non-Kognitif):** Sertakan 3-4 contoh pertanyaan pemantik diagnostik spesifik usia remaja SMP (12-15 tahun) dan instrumen pemetaan gaya belajar (Visual, Auditori, Kinestetik).
+- **Tabel Pemetaan Kesiapan Belajar & Strategi Pembelajaran Berdiferensiasi (Konten, Proses, Produk):** Buat tabel Markdown untuk kategori **Belum Berkembang (BB)**, **Mulai Berkembang (MB)**, **Berkembang Sesuai Harapan (BSH)**, dan **Sangat Berkembang (SDB)** lengkap dengan strategi *scaffolding* dan tutor sebaya.
+
+4. C. FOKUS 8 DIMENSI PROFIL LULUSAN (KURIKULUM NASIONAL TERBARU)
+- Pilih minimal 4-5 dimensi yang paling relevan dari 8 Dimensi Profil Lulusan (Keimanan dan Ketakwaan terhadap Tuhan YME, Kewargaan, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian, Kesehatan, Komunikasi) dan jelaskan secara operasional bagaimana dimensi tersebut dilatih pada siswa SMP dalam topik ini.
+
+5. D. DESAIN & KERANGKA PEMBELAJARAN MENDALAM
+- Penjabaran Tujuan Pembelajaran (TP) Spesifik ke dalam ranah Pengetahuan (Konseptual & Prosedural), Keterampilan Proses, dan Sikap.
+- **Pemahaman Bermakna (Enduring Understanding)** dan **Pertanyaan Pemantik HOTS** yang memicu rasa ingin tahu siswa SMP.
+- **Ekosistem Alat & Lingkungan Belajar:** Pemanfaatan teknologi digital, lingkungan sekolah/alam sekitar (konteks lokal Kota Tarakan bila relevan), dan budaya kelas positif.
+
+6. E. PENGALAMAN BELAJAR MENDALAM (SINTAK ${data.model})
+Susun skenario pembelajaran langkah demi langkah yang sangat rinci (mulai dari Kegiatan Pendahuluan, Kegiatan Inti yang dibagi ke dalam 3 Fase Deep Learning, hingga Kegiatan Penutup). Tampilkan sintak **${data.model}** secara eksplisit dan beri penanda jelas pada penerapan prinsip:
+- **[MINDFUL - Berkesadaran]:** Teknik fokus, regulasi emosi remaja, kesadaran tujuan belajar, dan metakognisi.
+- **[MEANINGFUL - Bermakna]:** Keterkaitan konsep dengan kehidupan nyata siswa SMP, pemecahan masalah autentik, dan manfaat jangka panjang.
+- **[JOYFUL - Menggembirakan]:** Gamifikasi edukatif, ice breaking bermakna, kolaborasi aktif, dan apresiasi positif.
+Bagi kegiatan inti ke dalam:
+- **FASE 1: MEMAHAMI (Understand - Eksplorasi & Konstruksi Konsep)**
+- **FASE 2: MENGAPLIKASI (Apply - Tindakan Nyata, Kolaborasi & Diferensiasi)**
+- **FASE 3: MEREFLEKSI (Reflect - Evaluasi Diri & Tindak Lanjut)**
+
+7. F. ASESMEN PEMBELAJARAN AUTENTIK & RUBRIK PENILAIAN SMP
+- **Asesmen Formatif (Assessment for & as Learning):** Teknik observasi, lembar ceklis diskusi, dan umpan balik teman sebaya.
+- **Asesmen Sumatif (Assessment of Learning):** Contoh 3 soal HOTS (Level Kognitif C4-C6 / Analisis-Evaluasi-Kreasi) yang kontekstual untuk siswa SMP beserta kunci jawaban dan pedoman penskoran.
+- **Tabel Rubrik Penilaian Holistik (Markdown):** Kolom terdiri dari *Aspek Penilaian, Belum Berkembang (BB), Mulai Berkembang (MB), Berkembang Sesuai Harapan (BSH), Sangat Berkembang (SDB)* mencakup aspek Pemahaman Konsep, Keterampilan Proses, Penalaran Kritis, Komunikasi, dan Kolaborasi.
+
+8. G. BAHAN AJAR RINGKAS & LEMBAR KERJA MURID (LKPD) SIAP CETAK
+- **Ringkasan Materi Ajar Esensial:** Penjelasan konsep yang jelas, runtut, komunikatif, dan mudah dipahami siswa SMP.
+- **Rancangan LKPD Interaktif:** Dilengkapi Judul LKPD, Tujuan Aktivitas, Petunjuk Kerja, Masalah/Studi Kasus Kontekstual, Tabel Pengamatan/Analisis, serta Pertanyaan Refleksi Diri Siswa.
+
+9. H. PROGRAM PENGAYAAN & REMEDIAL TERSTRUKTUR
+- **Pengayaan:** Aktivitas tantangan proyek/riset mini untuk murid kategori SDB.
+- **Remedial:** Pembelajaran ulang terbimbing dengan media visual sederhana dan pendampingan tutor sebaya untuk murid kategori BB dan MB.
+
+10. I. GLOSARIUM & DAFTAR PUSTAKA (REFERENSI KURIKULUM SMP)
+- Glosarium istilah penting materi pelajaran.
+- Daftar Pustaka resmi (mencantumkan Keputusan Kepala BSKAP No. 032/H/KR/2024, Buku Siswa & Buku Panduan Guru Kemendikbudristek Jenjang SMP Kelas ${data.kelas}, serta referensi akademik pendukung).
+
+11. LEMBAR PENGESAHAN RESMI (TANDA TANGAN SEJAJAR)
+Letakkan di bagian paling akhir dokumen dengan kode HTML berikut persis seperti ini:
+<br><br>
+<table class="no-border" style="width: 100%; text-align: center;">
+  <tr>
+    <td style="width: 50%;">Mengetahui,<br>Kepala ${data.sekolah}<br><br><br><br><br><b>${data.kepsekNama}</b><br>NIP. ${data.kepsekNip}</td>
+    <td style="width: 50%;">${data.kota}, .............................. 2026<br>Guru Mata Pelajaran<br><br><br><br><br><b>${data.guruNama}</b><br>NIP. ${data.guruNip}</td>
+  </tr>
+</table>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ATURAN TEKNIS OUTPUT:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Gunakan format MARKDOWN yang rapi dan terstruktur.
+- Gunakan tag HTML hanya untuk bagian COVER (<div align="center">), PAGE BREAK (<div class="page-break" style="page-break-after: always;"></div>), dan TABEL PENGESAHAN (<table class="no-border">).
+- Semua tabel materi, pemetaan, dan rubrik WAJIB menggunakan format tabel Markdown standar (| Kolom 1 | Kolom 2 |).
+- Tulis secara lengkap, mendalam, akademis, dan tuntas dari awal hingga lembar pengesahan tanpa terpotong.`;
+
+                const btnSubmit = document.getElementById("btnSubmit");
+                btnSubmit.disabled = true;
+                btnSubmit.classList.add("opacity-50", "cursor-not-allowed");
+
+                document.getElementById("emptyState").classList.add("hidden");
+                document.getElementById("paperView").classList.add("hidden");
+                document.getElementById("loadingState").classList.remove("hidden");
+                document.getElementById("btnDownload").classList.add("hidden");
+                document.getElementById("btnCopy").classList.add("hidden");
+
+                try {
+                    const activeKey = hasCustomKey ? currentUser.customApiKey.trim() : defaultApiKey;
+                    const sysInst = "Anda adalah Tim Ahli Kurikulum Nasional Indonesia khusus Jenjang SMP (Fase D) dan Pengembang Modul Pembelajaran Mendalam (Deep Learning).";
+                    const responseText = await fetchWithRetry(prompt, sysInst, activeKey);
+
+                    if (!hasCustomKey) {
+                        incrementQuotaUsage(currentUser.nip);
+                    }
+
+                    generatedMarkdown = responseText;
+                    document.getElementById("preview-content").innerHTML = marked.parse(responseText);
+
+                    document.getElementById("loadingState").classList.add("hidden");
+                    document.getElementById("paperView").classList.remove("hidden");
+                    document.getElementById("btnDownload").classList.remove("hidden");
+                    document.getElementById("btnCopy").classList.remove("hidden");
+
+                    // Lipat form secara otomatis agar pengguna bisa membaca dokumen A4 dengan lega
+                    toggleModulForm(false);
+                    showToast("Modul Ajar Deep Learning SMP berhasil disusun!", "success");
+                    document.getElementById("paperView").scrollIntoView({ behavior: "smooth", block: "start" });
+                } catch (error) {
+                    showToast("Terjadi kendala saat menyusun modul: " + error.message);
+                    document.getElementById("loadingState").classList.add("hidden");
+                    document.getElementById("emptyState").classList.remove("hidden");
+                } finally {
+                    updateQuotaUI();
+                }
+            }
+
+            // =====================================================================
+            // 6. LOGIKA GENERATOR PERANGKAT AJAR LENGKAP (6 DOKUMEN)
+            // =====================================================================
+            function selectPerangkatTab(docType) {
+                activePerangkatDoc = docType;
+                const meta = perangkatMetaMap[docType];
+
+                document.querySelectorAll(".pa-tab-btn").forEach(function (btn) {
+                    const itemDoc = btn.getAttribute("data-doc");
+                    const isSelected = itemDoc === docType;
+                    const isDone = Boolean(generatedPerangkatDocs[itemDoc]);
+                    if (isSelected) {
+                        btn.className = "pa-tab-btn flex flex-col items-center text-center p-3 rounded-xl border text-xs font-bold transition-all relative bg-indigo-600 text-white border-indigo-600 shadow-md";
+                    } else if (isDone) {
+                        btn.className = "pa-tab-btn flex flex-col items-center text-center p-3 rounded-xl border text-xs font-bold transition-all relative bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100";
+                    } else {
+                        btn.className = "pa-tab-btn flex flex-col items-center text-center p-3 rounded-xl border text-xs font-bold transition-all relative bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+                    }
+                });
+
+                document.getElementById("btnGeneratePerangkatLabel").textContent = `Generate ${meta.short}`;
+                document.getElementById("perangkatActiveFullTitle").textContent = meta.full;
+                document.getElementById("perangkatEmptyTitle").textContent = `Belum ada dokumen ${meta.short}`;
+                document.getElementById("perangkatEmptyBtnLabel").textContent = `Mulai Generate ${meta.short}`;
+
+                if (generatedPerangkatDocs[docType]) {
+                    document.getElementById("perangkatEmptyState").classList.add("hidden");
+                    document.getElementById("perangkatPaperView").classList.remove("hidden");
+                    document.getElementById("perangkat-preview-content").innerHTML = generatedPerangkatDocs[docType];
+                    document.getElementById("btnPrintPerangkat").classList.remove("hidden");
+                    document.getElementById("btnDownloadPerangkatWord").classList.remove("hidden");
+                } else {
+                    document.getElementById("perangkatEmptyState").classList.remove("hidden");
+                    document.getElementById("perangkatPaperView").classList.add("hidden");
+                    document.getElementById("btnPrintPerangkat").classList.add("hidden");
+                    document.getElementById("btnDownloadPerangkatWord").classList.add("hidden");
+                }
+            }
+
+            function sanitizePerangkatHtml(rawHtml) {
+                if (!rawHtml) return "";
+                let clean = rawHtml
+                    .replace(/^```html\s*/i, "")
+                    .replace(/^```\s*/i, "")
+                    .replace(/\s*```$/i, "")
+                    .trim();
+                clean = clean.replace(/\[\s*LOGO[^\n\]]*\]/gi, "");
+                clean = clean.replace(/\[\s*Gambar Logo[^\n\]]*\]/gi, "");
+                clean = clean.replace(/<button[^>]*>.*?cetak.*?<\/button>/gi, "");
+                clean = clean.replace(/<a[^>]*>.*?cetak.*?<\/a>/gi, "");
+                clean = clean.replace(/🖨️?\s*Cetak\s*Dokumen/gi, "");
+                clean = clean.replace(/🖨️/g, "");
+                return clean;
+            }
+
+            function buildOfficialKopHtml() {
+                return `
+<table class="no-border" style="width: 100%; border: none; border-collapse: collapse; margin-bottom: 4px;">
+  <tr>
+    <td style="width: 14%; border: none; text-align: center; vertical-align: middle; padding: 4px;">
+      <img src="https://lh3.googleusercontent.com/d/1zZMJ9--38OvNuOSoRIOU09ivkgRDzmu2" alt="Logo Pemkot Tarakan" style="width: 72px; height: auto; object-fit: contain;" />
+    </td>
+    <td style="width: 72%; border: none; text-align: center; vertical-align: middle; padding: 2px 6px; line-height: 1.25;">
+      <div style="font-size: 12pt; font-weight: bold; color: #000000; letter-spacing: 0.4px;">PEMERINTAH KOTA TARAKAN</div>
+      <div style="font-size: 12pt; font-weight: bold; color: #000000; letter-spacing: 0.4px;">DINAS PENDIDIKAN</div>
+      <div style="font-size: 18pt; font-weight: 800; color: #000000; margin: 2px 0; letter-spacing: 0.5px;">SMP NEGERI 10 TARAKAN</div>
+      <div style="font-size: 9.5pt; color: #000000;">Alamat: Jl. Amal Lama RT. 4, Kel. Pantai Amal, Kec. Tarakan Timur, Kota Tarakan, Prov. Kaltara</div>
+      <div style="font-size: 9.5pt; color: #000000;">Kode Pos: 77129 | Kontak: 0895323074106</div>
+      <div style="font-size: 9.5pt; color: #000000;">Laman: www.smpn10tarakan.sch.id | Pos-el: smpn10tarakan@gmail.com</div>
+    </td>
+    <td style="width: 14%; border: none; text-align: center; vertical-align: middle; padding: 4px;">
+      <img src="https://lh3.googleusercontent.com/d/1i82llPU1_OoXCVIVQKOHVrRNkV1Cc5Ho" alt="Logo SMPN 10 Tarakan" style="width: 74px; height: auto; object-fit: contain;" />
+    </td>
+  </tr>
+</table>
+<div style="border-top: 3px solid #000000; border-bottom: 1px solid #000000; height: 2px; margin-bottom: 14px;"></div>`;
+            }
+
+            async function generatePerangkatDoc(docType) {
+                if (!currentUser) {
+                    showToast("Sesi login tidak ditemukan. Silakan masuk kembali.");
+                    return;
+                }
+
+                const hasCustomKey = currentUser.customApiKey && currentUser.customApiKey.trim() !== "";
+                if (!hasCustomKey) {
+                    const quota = getQuotaInfo(currentUser.nip);
+                    if (quota.used >= MAX_KUOTA_HARIAN) {
+                        showToast(`Batas kuota harian Anda (${MAX_KUOTA_HARIAN}x generate) telah tercapai. Silakan coba lagi besok atau gunakan API Key pribadi.`);
+                        updateQuotaUI();
+                        return;
+                    }
+                }
+
+                const schoolName = document.getElementById("paSchool").value.trim() || "SMP Negeri 10 Tarakan";
+                const subject = document.getElementById("paSubject").value.trim() || "Bahasa Indonesia";
+                const singkatanMapel = document.getElementById("paSingkatan").value.trim().toUpperCase() || "MAPEL";
+                const level = document.getElementById("paLevel").value;
+                const year = document.getElementById("paYear").value.trim() || "2026/2027";
+                const totalJp = document.getElementById("paTotalJp").value.trim() || "180 JP / Tahun";
+                const jpPerMinggu = document.getElementById("paJpMinggu").value.trim() || "5 JP/Minggu";
+                const cityDate = document.getElementById("paCityDate").value.trim() || "Tarakan, 14 Juli 2026";
+                const teacher = currentUser.nama;
+                const nipTeacher = currentUser.nip;
+                const principal = document.getElementById("paPrincipal").value.trim() || "IBRAHIM, M.Pd.";
+                const nipPrincipal = document.getElementById("paNipPrincipal").value.trim() || "197802152008011021";
+                const cpRasional = document.getElementById("paCpRasional").value.trim();
+                const cpElemen = document.getElementById("paCpElemen").value.trim();
+
+                const officialKopSnippet = buildOfficialKopHtml();
+
+                const generalRules = `
+KETENTUAN UTAMA GENERASI HTML ADMINISTRASI KURIKULUM SMP (FASE D):
+1. KOP SURAT RESMI WAJIB PERSIS: Awali bagian paling atas setiap dokumen dengan kode HTML Kop Sekolah berikut secara persis tanpa mengubah ukuran huruf maupun gambarnya:
+${officialKopSnippet}
+2. TANDA TANGAN SEJAJAR DALAM TABEL TAK TERLIHAT: Bagian tanda tangan penutup Kepala Sekolah dan Guru Mata Pelajaran HARUS disusun sejajar dalam 1 baris menggunakan TABEL HTML 2 KOLOM TANPA BORDER (\`<table style="width:100%; border:none; margin-top:28px;"><tr><td style="border:none; text-align:center; width:50%;">Mengetahui,<br>Kepala ${schoolName}<br><br><br><br><b>${principal}</b><br>NIP. ${nipPrincipal}</td><td style="border:none; text-align:center; width:50%;">${cityDate}<br>Guru Mata Pelajaran<br><br><br><br><b>${teacher}</b><br>NIP. ${nipTeacher}</td></tr></table>\`).
+3. DILARANG MENAMPILKAN TEKS/TOMBOL "Cetak Dokumen" atau "🖨️ Cetak" DI DALAM ISI DOKUMEN HTML.
+4. WARNA HEADER TABEL KONTRAST: Semua elemen \`<th>\` pada tabel data HARUS diberikan atribut \`style="background-color:#1a3a5c; color:#ffffff; font-weight:bold; text-align:center; padding:8px;"\` secara inline agar warna header tabel tampil tajam di browser maupun saat diunduh ke Microsoft Word.
+5. KEKAYAAN REFERENSI JENJANG SMP FASE D: Selaraskan materi dengan Keputusan Kepala BSKAP No. 032/H/KR/2024 tentang Capaian Pembelajaran Fase D (SMP Kelas VII-IX), Permendikbudristek No. 21 Tahun 2022 tentang Standar Penilaian, Panduan Pembelajaran & Asesmen (PPA), serta 8 Dimensi Profil Lulusan (Keimanan & Ketakwaan, Kewargaan, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian, Kesehatan, Komunikasi).`;
+
+                let docPrompt = "";
+
+                if (docType === "analisis_cp") {
+                    docPrompt = `Anda adalah Tim Ahli Kurikulum Nasional khusus Jenjang SMP (Fase D). Buatlah dokumen **ANALISIS CAPAIAN PEMBELAJARAN (CP)** yang sangat lengkap, mendalam, akademis, dan siap cetak dalam format HTML.
+${generalRules}
+[DATA INPUT GURU SMP]:
+- Satuan Pendidikan: ${schoolName}
+- Mata Pelajaran: ${subject} (${singkatanMapel})
+- Fase / Kelas: ${level}
+- Tahun Pelajaran: ${year}
+- Nama Guru: ${teacher} (NIP. ${nipTeacher})
+- Kota / Tanggal TTD: ${cityDate}
+- Kepala Sekolah: ${principal} (NIP. ${nipPrincipal})
+- Rasional CP Umum: ${cpRasional}
+- CP Per Elemen: ${cpElemen}
+
+STRUKTUR DOKUMEN HTML WAJIB:
+1. Kop Surat Resmi ${schoolName} (sesuai aturan nomor 1 di atas) & Nomor Dokumen: No. Dok: ADM-CP-${singkatanMapel}-${level.replace(/\s+/g, "")} / Rev: 00 / Tgl: ${year.slice(0, 4)}
+2. BAGIAN A — IDENTITAS MATA PELAJARAN & REFERENSI REGULASI (Tabel 2 Kolom mencantumkan dasar hukum BSKAP No. 032/H/KR/2024).
+3. BAGIAN B — RASIONAL MATA PELAJARAN (Tabel 3 kolom: No | Aspek Kajian | Deskripsi Mendalam) -> 1. Urgensi Mapel di Jenjang SMP, 2. Kaitan dengan 8 Dimensi Profil Lulusan, 3. Orientasi Pembelajaran Mendalam (Deep Learning).
+4. BAGIAN C — TUJUAN MATA PELAJARAN FASE D (Tabel 3 kolom: No | Tujuan Mata Pelajaran | Indikator Ketercapaian Umum - minimal 4 tujuan terukur).
+5. BAGIAN D — KARAKTERISTIK MATA PELAJARAN & ELEMEN CP (Tabel 4 kolom: No | Elemen CP | Deskripsi Kompetensi Elemen | Cakupan Konten / Materi Esensial SMP - daftar 5-7 topik konkret per elemen).
+6. BAGIAN E — ANALISIS CAPAIAN PEMBELAJARAN PER ELEMEN (Tabel 4 kolom: Elemen | Rumusan Capaian Pembelajaran | Kompetensi Kunci (KKO) | Konten / Materi Pokok Kelas VII-IX).
+7. BAGIAN F — PENJABARAN KATA KERJA OPERASIONAL (KKO) TAKSONOMI BLOOM REVISI (Tabel 3 kolom: No | Elemen | Level Kognitif & Arah Tujuan Pembelajaran).
+8. BAGIAN G — MATRIKS KETERKAITAN DENGAN 8 DIMENSI PROFIL LULUSAN (Tabel 4 kolom: No | 8 Dimensi Profil Lulusan | Elemen Terkait | Implementasi Pembelajaran).
+9. BAGIAN H — DAFTAR REFERENSI KURIKULUM SMP FASE D (Cantumkan referensi BSKAP 032/H/KR/2024, Buku Teks Utama Kemendikbudristek SMP, dan Panduan Pembelajaran & Asesmen).
+10. BAGIAN PENUTUP — TANDA TANGAN SEJAJAR KEPSEK & GURU DENGAN TABEL TANPA BORDER.
+KETENTUAN OUTPUT: Hasilkan MURNI KODE HTML tanpa tanda markdown fence.`;
+                } else if (docType === "tp") {
+                    docPrompt = `Anda adalah Tim Ahli Kurikulum Nasional khusus Jenjang SMP (Fase D). Buatlah dokumen **TUJUAN PEMBELAJARAN (TP)** yang lengkap, sistematis, terukur, dan siap cetak dalam format HTML.
+${generalRules}
+[DATA INPUT GURU SMP]:
+- Satuan Pendidikan: ${schoolName}
+- Mata Pelajaran: ${subject} (${singkatanMapel})
+- Fase / Kelas: ${level}
+- Tahun Pelajaran: ${year}
+- Alokasi Waktu Total: ${totalJp}
+- Nama Guru: ${teacher} (NIP. ${nipTeacher})
+- Kota / Tanggal TTD: ${cityDate}
+- Kepala Sekolah: ${principal} (NIP. ${nipPrincipal})
+- CP Per Elemen: ${cpElemen}
+
+STRUKTUR DOKUMEN HTML WAJIB:
+1. Kop Sekolah Resmi ${schoolName} & Nomor Dokumen: No. Dok: ADM-TP-${singkatanMapel}-${level.replace(/\s+/g, "")} / Rev: 00 / Tgl: ${year.slice(0, 4)}
+2. BAGIAN A — IDENTITAS PERANGKAT (Tabel 2 Kolom)
+3. BAGIAN B — PANDUAN PENGKODEAN TUJUAN PEMBELAJARAN SMP (Sub B1 Format Kode TP misal ${singkatanMapel}.D.7.1, Sub B2 Tabel Kode Elemen CP)
+4. BAGIAN C — DAFTAR RUMUSAN TUJUAN PEMBELAJARAN (Tabel 6 kolom: No | Kode TP | Elemen CP | Rumusan Tujuan Pembelajaran (ABCD) | Level Kognitif & Aspek Kompetensi | Alokasi JP). Buat 10-12 TP berprinsip ABCD (Audience, Behavior, Condition, Degree), KKO terukur, diawali "Peserta didik mampu...". Pastikan jumlah total seluruh JP TEPAT SAMA dengan ${totalJp}.
+5. BAGIAN D — REKAPITULASI DISTRIBUSI ALOKASI WAKTU PER ELEMEN (Tabel 5 kolom: No | Elemen CP | Jumlah TP | Total JP | Persentase %)
+6. BAGIAN PENUTUP — TANDA TANGAN SEJAJAR KEPSEK & GURU DENGAN TABEL TANPA BORDER.
+KETENTUAN OUTPUT: Hasilkan MURNI KODE HTML tanpa tanda markdown fence.`;
+                } else if (docType === "atp") {
+                    docPrompt = `Anda adalah Tim Ahli Kurikulum Nasional khusus Jenjang SMP (Fase D). Buatlah dokumen **ALUR TUJUAN PEMBELAJARAN (ATP)** yang komprehensif, logis dari konkret ke abstrak, dan siap cetak dalam format HTML.
+${generalRules}
+[DATA INPUT GURU SMP]:
+- Satuan Pendidikan: ${schoolName}
+- Mata Pelajaran: ${subject} (${singkatanMapel})
+- Fase / Kelas: ${level}
+- Tahun Pelajaran: ${year}
+- Alokasi Waktu Total: ${totalJp}
+- Nama Guru: ${teacher} (NIP. ${nipTeacher})
+- Kota / Tanggal TTD: ${cityDate}
+- Kepala Sekolah: ${principal} (NIP. ${nipPrincipal})
+- CP Per Elemen: ${cpElemen}
+
+STRUKTUR DOKUMEN HTML WAJIB:
+1. Kop Sekolah Resmi ${schoolName} & Nomor Dokumen: No. Dok: ADM-ATP-${singkatanMapel}-${level.replace(/\s+/g, "")} / Rev: 00 / Tgl: ${year.slice(0, 4)}
+2. BAGIAN A — IDENTITAS ATP (Tabel 4 kolom compact)
+3. BAGIAN B — BAGAN ALUR URUTAN TUJUAN PEMBELAJARAN DALAM SATU TAHUN (Diagram visual Flexbox kotak kode TP berurutan dari Semester 1 ke Semester 2 dengan panah &rarr;)
+4. BAGIAN C — MATRIKS ALUR TUJUAN PEMBELAJARAN (Tabel 9 kolom: No | Kode TP | Elemen CP | Tujuan Pembelajaran | Materi Pokok & Konteks Lokal | Kompetensi & KKO | 8 Dimensi Profil Lulusan | Alokasi JP | Semester). Total JP harus konsisten dengan ${totalJp}.
+5. BAGIAN D — REKAPITULASI ALOKASI WAKTU PER SEMESTER (Tabel 7 kolom: No | Elemen CP | Jumlah TP | JP Sem 1 | JP Sem 2 | Total JP | Keterangan)
+6. BAGIAN PENUTUP — TANDA TANGAN SEJAJAR KEPSEK & GURU DENGAN TABEL TANPA BORDER.
+KETENTUAN OUTPUT: Hasilkan MURNI KODE HTML tanpa tanda markdown fence.`;
+                } else if (docType === "prota") {
+                    docPrompt = `Anda adalah Tim Ahli Kurikulum Nasional khusus Jenjang SMP (Fase D). Buatlah dokumen **PROGRAM TAHUNAN (PROTA)** yang lengkap, akurat sesuai kalender pendidikan SMP, dan siap cetak dalam format HTML.
+${generalRules}
+[DATA INPUT GURU SMP]:
+- Satuan Pendidikan: ${schoolName}
+- Mata Pelajaran: ${subject} (${singkatanMapel})
+- Fase / Kelas: ${level}
+- Tahun Pelajaran: ${year}
+- Alokasi Waktu: ${totalJp} (${jpPerMinggu})
+- Nama Guru: ${teacher} (NIP. ${nipTeacher})
+- Kota / Tanggal TTD: ${cityDate}
+- Kepala Sekolah: ${principal} (NIP. ${nipPrincipal})
+- CP Per Elemen: ${cpElemen}
+
+STRUKTUR DOKUMEN HTML WAJIB:
+1. Kop Sekolah Resmi ${schoolName} & Nomor Dokumen: No. Dok: ADM-PROTA-${singkatanMapel}-${level.replace(/\s+/g, "")} / Rev: 00 / Tgl: ${year.slice(0, 4)}
+2. BAGIAN A — IDENTITAS PROGRAM TAHUNAN
+3. BAGIAN B — ANALISIS MINGGU EFEKTIF KALENDER PENDIDIKAN ${year} (Tabel 7 kolom: Semester | Bulan | Jml Minggu | Minggu Tdk Efektif | Minggu Efektif | Jumlah JP (${jpPerMinggu}) | Keterangan Kegiatan Sekolah). Sertakan Subtotal Semester 1 (Juli-Desember), Subtotal Semester 2 (Januari-Juni), dan Total Keseluruhan.
+4. BAGIAN C — DISTRIBUSI PROGRAM TAHUNAN (Tabel 6 kolom: No | Kode TP | Tujuan Pembelajaran & Materi Pokok | Elemen CP | Alokasi JP | Semester). Kelompokkan jelas antara Semester 1 (Ganjil) dan Semester 2 (Genap), sertakan alokasi Asesmen Sumatif & Cadangan sehingga total JP seimbang.
+5. BAGIAN PENUTUP — TANDA TANGAN SEJAJAR KEPSEK & GURU DENGAN TABEL TANPA BORDER.
+KETENTUAN OUTPUT: Hasilkan MURNI KODE HTML tanpa tanda markdown fence.`;
+                } else if (docType === "prosem") {
+                    docPrompt = `Anda adalah Tim Ahli Kurikulum Nasional khusus Jenjang SMP (Fase D). Buatlah dokumen **PROGRAM SEMESTER (PROSEM)** yang detail, presisi per pekan/minggu, dan siap cetak dalam format HTML.
+${generalRules}
+[DATA INPUT GURU SMP]:
+- Satuan Pendidikan: ${schoolName}
+- Mata Pelajaran: ${subject} (${singkatanMapel})
+- Fase / Kelas: ${level}
+- Tahun Pelajaran: ${year}
+- Semester: Semester 1 (Ganjil) & Semester 2 (Genap)
+- JP per Minggu: ${jpPerMinggu}
+- Nama Guru: ${teacher} (NIP. ${nipTeacher})
+- Kota / Tanggal TTD: ${cityDate}
+- Kepala Sekolah: ${principal} (NIP. ${nipPrincipal})
+- CP Per Elemen: ${cpElemen}
+
+STRUKTUR DOKUMEN HTML WAJIB:
+1. Kop Sekolah Resmi ${schoolName} & Nomor Dokumen: No. Dok: ADM-PROSEM-${singkatanMapel}-${level.replace(/\s+/g, "")} / Rev: 00 / Tgl: ${year.slice(0, 4)}
+2. Header Identitas & Legenda Kode Warna Matriks (Biru Muda #d0e4f7 = JP Tatap Muka Efektif, Merah Muda #ffd6d6 = Libur/MPLS/Classmeeting, Kuning #fff3cd = Sumatif Tengah Semester/STS, Hijau Muda #d4edda = Sumatif Akhir Semester/SAS & Pengolahan Rapor).
+3. TABEL MATRIKS PROGRAM SEMESTER 1 (JULI - DESEMBER) & SEMESTER 2 (JANUARI - JUNI): Kolom: No | Kode TP | Tujuan Pembelajaran & Materi Pokok | JP | Kolom Pekan/Minggu per Bulan (1..5) dengan isian angka JP dan warna latar sel sesuai legenda | Keterangan Model/Asesmen.
+4. Catatan Keterangan Pekan Tidak Efektif & Jadwal Asesmen Sekolah.
+5. BAGIAN PENUTUP — TANDA TANGAN SEJAJAR KEPSEK & GURU DENGAN TABEL TANPA BORDER.
+KETENTUAN OUTPUT: Hasilkan MURNI KODE HTML tanpa tanda markdown fence.`;
+                } else if (docType === "kktp") {
+                    docPrompt = `Anda adalah Tim Ahli Kurikulum Nasional khusus Jenjang SMP (Fase D). Buatlah dokumen **KRITERIA KETERCAPAIAN TUJUAN PEMBELAJARAN (KKTP)** sesuai Permendikbudristek No. 21 Tahun 2022 dan Panduan Pembelajaran & Asesmen (PPA) dalam format HTML.
+${generalRules}
+[DATA INPUT GURU SMP]:
+- Satuan Pendidikan: ${schoolName}
+- Mata Pelajaran: ${subject} (${singkatanMapel})
+- Fase / Kelas: ${level}
+- Tahun Pelajaran: ${year}
+- Nama Guru: ${teacher} (NIP. ${nipTeacher})
+- Kota / Tanggal TTD: ${cityDate}
+- Kepala Sekolah: ${principal} (NIP. ${nipPrincipal})
+- CP Per Elemen: ${cpElemen}
+
+STRUKTUR DOKUMEN HTML WAJIB:
+1. Kop Sekolah Resmi ${schoolName} & Nomor Dokumen: No. Dok: ADM-KKTP-${singkatanMapel}-${level.replace(/\s+/g, "")} / Rev: 00 / Tgl: ${year.slice(0, 4)}
+2. Kotak Landasan Regulasi (Permendikbudristek No. 21 Tahun 2022 & Panduan Pembelajaran dan Asesmen SMP) & BAGIAN A — IDENTITAS KKTP.
+3. BAGIAN B — KONVERSI INTERVAL NILAI & DESKRIPSI LEVEL CAPAIAN (Tabel 6 kolom: Level | Skor Rubrik | Interval Nilai | Predikat | Deskripsi Umum Capaian | Tindak Lanjut Pedagogis -> Level 1: Belum Mencapai / Perlu Bimbingan [0-60], Level 2: Mulai Mencapai / Cukup [61-74], Level 3: Mencapai Kriteria / Baik ✓ TUNTAS KKTP [75-87], Level 4: Melampaui Kriteria / Sangat Baik [88-100]).
+4. BAGIAN C — RUBRIK KRITERIA KETERCAPAIAN TUJUAN PEMBELAJARAN (KKTP) PER TP (Tabel 8 kolom: No | Kode TP | Rumusan Tujuan Pembelajaran | Indikator Ketercapaian (IKTP) | Level 1: Perlu Bimbingan | Level 2: Cukup | Level 3: Baik (Tuntas KKTP) | Level 4: Sangat Baik). Buat deskriptor berjenjang yang operasional dan terukur untuk minimal 8-10 TP.
+5. Kotak Catatan Mekanisme Remedial dan Pengayaan Berbasis KKTP.
+6. BAGIAN PENUTUP — TANDA TANGAN SEJAJAR KEPSEK & GURU DENGAN TABEL TANPA BORDER.
+KETENTUAN OUTPUT: Hasilkan MURNI KODE HTML tanpa tanda markdown fence.`;
+                }
+
+                const meta = perangkatMetaMap[docType];
+                const btnGen = document.getElementById("btnGeneratePerangkat");
+                btnGen.disabled = true;
+                btnGen.classList.add("opacity-50", "cursor-not-allowed");
+
+                document.getElementById("perangkatLoadingTitle").textContent = `AI sedang menyusun ${meta.full}...`;
+                document.getElementById("perangkatEmptyState").classList.add("hidden");
+                document.getElementById("perangkatPaperView").classList.add("hidden");
+                document.getElementById("perangkatLoadingState").classList.remove("hidden");
+                document.getElementById("btnPrintPerangkat").classList.add("hidden");
+                document.getElementById("btnDownloadPerangkatWord").classList.add("hidden");
+
+                try {
+                    const activeKey = hasCustomKey ? currentUser.customApiKey.trim() : defaultApiKey;
+                    const sysInst = "Anda adalah Tim Ahli Kurikulum Nasional khusus Jenjang SMP (Fase D) dan Penyusun Perangkat Administrasi Guru Kurikulum Merdeka.";
+                    const rawHtml = await fetchWithRetry(docPrompt, sysInst, activeKey);
+                    const cleanHtml = sanitizePerangkatHtml(rawHtml);
+
+                    if (!hasCustomKey) {
+                        incrementQuotaUsage(currentUser.nip);
+                    }
+
+                    generatedPerangkatDocs[docType] = cleanHtml;
+                    document.getElementById("perangkat-preview-content").innerHTML = cleanHtml;
+
+                    document.getElementById("perangkatLoadingState").classList.add("hidden");
+                    document.getElementById("perangkatPaperView").classList.remove("hidden");
+                    document.getElementById("btnPrintPerangkat").classList.remove("hidden");
+                    document.getElementById("btnDownloadPerangkatWord").classList.remove("hidden");
+
+                    selectPerangkatTab(docType);
+                    showToast(`${meta.short} berhasil disusun!`, "success");
+                } catch (error) {
+                    showToast("Gagal menyusun dokumen: " + error.message);
+                    document.getElementById("perangkatLoadingState").classList.add("hidden");
+                    document.getElementById("perangkatEmptyState").classList.remove("hidden");
+                } finally {
+                    updateQuotaUI();
+                }
+            }
+
+            function printPerangkatA4() {
+                const rawHtml = generatedPerangkatDocs[activePerangkatDoc];
+                if (!rawHtml) {
+                    showToast("Belum ada dokumen yang dihasilkan untuk dicetak.");
+                    return;
+                }
+                const meta = perangkatMetaMap[activePerangkatDoc];
+                const isLandscape = meta.orientation === "landscape";
+                const printWindow = window.open("", "_blank");
+                if (!printWindow) {
+                    showToast("Pop-up diblokir browser. Izinkan pop-up untuk mencetak dokumen PDF A4.");
+                    return;
+                }
+
+                const htmlLines = [
+                    "<!DOCTYPE html>",
+                    "<html>",
+                    "<head>",
+                    "<meta charset='utf-8' />",
+                    "<title>" + meta.full + " - SMPN 10 Tarakan</title>",
+                    "<style>",
+                    "@page { size: A4 " + (isLandscape ? "landscape" : "portrait") + "; margin: 1.2cm; }",
+                    "body { font-family: Arial, Helvetica, sans-serif; color: #000; background: #fff; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }",
+                    "table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }",
+                    "th, td { border: 1px solid #333; padding: 5px 7px; font-size: 9.5pt; vertical-align: top; }",
+                    "th { background-color: #1a3a5c !important; color: #ffffff !important; }",
+                    "table[style*='border:none'], table[style*='border: none'], table.no-border { border: none !important; }",
+                    "table[style*='border:none'] td, table[style*='border: none'] td, table.no-border td { border: none !important; background-color: transparent !important; }",
+                    "</style>",
+                    "</head>",
+                    "<body>",
+                    rawHtml,
+                    "</body>",
+                    "</html>"
+                ];
+
+                printWindow.document.open();
+                printWindow.document.write(htmlLines.join("\n"));
+                printWindow.document.close();
+                printWindow.focus();
+                setTimeout(function () {
+                    printWindow.print();
+                }, 400);
+            }
+
+            function downloadPerangkatWord() {
+                const rawHtml = generatedPerangkatDocs[activePerangkatDoc];
+                if (!rawHtml) {
+                    showToast("Belum ada dokumen untuk diunduh.");
+                    return;
+                }
+                const meta = perangkatMetaMap[activePerangkatDoc];
+                const isLandscape = meta.orientation === "landscape";
+                const wordPageSize = isLandscape ? "841.9pt 595.3pt" : "595.3pt 841.9pt";
+
+                const wordContent = `
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+    <meta charset="utf-8">
+    <title>${meta.full}</title>
+    <style>
+        @page WordSection1 {
+            size: ${wordPageSize};
+            mso-page-orientation: ${meta.orientation};
+            margin: 36.0pt 36.0pt 36.0pt 36.0pt;
+        }
+        div.WordSection1 { page: WordSection1; }
+        body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 10.5pt; color: #000; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 14px; }
+        td, th { border: 1px solid #1a3a5c; padding: 5px 7px; vertical-align: top; }
+        th { background-color: #1a3a5c !important; color: #ffffff !important; font-weight: bold; text-align: center; }
+        table[style*="border:none"], table[style*="border: none"], table.no-border { border: none !important; mso-border-alt: none !important; }
+        table[style*="border:none"] td, table[style*="border: none"] td, table.no-border td { border: none !important; mso-border-alt: none !important; background-color: transparent !important; }
+    </style>
+</head>
+<body>
+    <div class="WordSection1">${rawHtml}</div>
+</body>
+</html>`;
+
+                const blob = new Blob(["\ufeff", wordContent], { type: "application/msword;charset=utf-8" });
+                const subjectClean = (document.getElementById("paSubject").value || "Mapel").replace(/[^a-z0-9]/gi, "_");
+                const levelClean = (document.getElementById("paLevel").value || "FaseD").replace(/[^a-z0-9]/gi, "_");
+                const filename = `${activePerangkatDoc.toUpperCase()}_SMPN10Trk_${subjectClean}_${levelClean}.doc`;
+
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(blob);
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast(`File Word (.doc) ${meta.short} berhasil diunduh!`, "success");
+            }
+
+            // =====================================================================
+            // 7. INISIALISASI EVENT LISTENER SAAT HALAMAN SIAP
+            // =====================================================================
+            document.addEventListener("DOMContentLoaded", function () {
+                // Cek sesi tersimpan
+                const savedSession = localStorage.getItem("smpn10trk_asn_session");
+                if (savedSession) {
+                    try {
+                        currentUser = JSON.parse(savedSession);
+                        enterWorkspace();
+                    } catch (e) {
+                        localStorage.removeItem("smpn10trk_asn_session");
+                    }
+                }
+
+                // Login Form Submit
+                document.getElementById("loginForm").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const nama = document.getElementById("loginNama").value.trim();
+                    const nip = document.getElementById("loginNip").value.replace(/\s+/g, "").trim();
+                    const status = document.getElementById("loginStatus").value;
+                    const kode = document.getElementById("loginKode").value.trim().toUpperCase();
+                    const customApiKey = document.getElementById("loginApiKey").value.trim();
+
+                    if (nama.length < 3) {
+                        showToast("Mohon masukkan Nama Lengkap beserta gelar dengan benar.");
+                        return;
+                    }
+                    if (!/^\d{18}$/.test(nip)) {
+                        showToast("NIP / NIPPPK harus terdiri dari tepat 18 digit angka tanpa spasi.");
+                        return;
+                    }
+                    if (kode !== KODE_SEKOLAH_RESMI) {
+                        showToast("Kode Akses Sekolah tidak valid! Silakan hubungi bagian kepegawaian/admin: Basuki Rahmat, S.Kom.");
+                        return;
+                    }
+
+                    currentUser = {
+                        nama: nama,
+                        nip: nip,
+                        status: status,
+                        customApiKey: customApiKey,
+                        loginTime: new Date().toISOString()
+                    };
+
+                    localStorage.setItem("smpn10trk_asn_session", JSON.stringify(currentUser));
+                    showToast(`Selamat datang, ${nama}!`, "success");
+                    enterWorkspace();
+                });
+
+                // Logout
+                document.getElementById("btnLogout").addEventListener("click", function () {
+                    localStorage.removeItem("smpn10trk_asn_session");
+                    currentUser = null;
+                    document.getElementById("appSection").classList.add("hidden");
+                    document.getElementById("loginSection").classList.remove("hidden");
+                    showToast("Anda telah keluar dari sesi ASN.", "info");
+                });
+
+                // Navigasi Header & Dashboard
+                document.getElementById("navDashboardBtn").addEventListener("click", function () { switchWorkspace("dashboard"); });
+                document.getElementById("navModulBtn").addEventListener("click", function () { switchWorkspace("modul"); });
+                document.getElementById("navPerangkatBtn").addEventListener("click", function () { switchWorkspace("perangkat"); });
+
+                document.getElementById("btnOpenModulCard").addEventListener("click", function () { switchWorkspace("modul"); });
+                document.getElementById("btnOpenPerangkatCard").addEventListener("click", function () { switchWorkspace("perangkat"); });
+
+                document.getElementById("btnBackDashFromModul").addEventListener("click", function () { switchWorkspace("dashboard"); });
+                document.getElementById("btnSwitchToPerangkat").addEventListener("click", function () { switchWorkspace("perangkat"); });
+                document.getElementById("btnBackDashFromPerangkat").addEventListener("click", function () { switchWorkspace("dashboard"); });
+                document.getElementById("btnSwitchToModul").addEventListener("click", function () { switchWorkspace("modul"); });
+
+                // Toggle lipat form Modul Ajar
+                document.getElementById("btnToggleModulForm").addEventListener("click", function () { toggleModulForm(); });
+
+                // Pilihan contoh Mapel SMP Fase D (Modul Ajar)
+                document.getElementById("templateSmpSelect").addEventListener("change", function (e) {
+                    const key = e.target.value;
+                    if (!key || !referensiSmpFaseD[key]) return;
+                    const ref = referensiSmpFaseD[key];
+                    document.getElementById("kelas").value = ref.kelas;
+                    document.getElementById("mapel").value = ref.mapel;
+                    document.getElementById("topik").value = ref.topik;
+                    document.getElementById("subtopik").value = ref.subtopik;
+                    document.getElementById("waktu").value = ref.waktu;
+                    document.getElementById("model").value = ref.model;
+                    document.getElementById("cpRujukan").value = ref.cp;
+                    document.getElementById("tujuan").value = ref.tujuan;
+                    document.getElementById("karakteristik").value = ref.karakteristik;
+                    document.getElementById("sarpras").value = ref.sarpras;
+                    showToast(`Referensi ${ref.mapel} (Fase D) berhasil dimuat!`, "info");
+                });
+
+                // Submit Form Modul Ajar
+                document.getElementById("modulForm").addEventListener("submit", handleModulSubmit);
+
+                // Salin Teks Modul Ajar
+                document.getElementById("btnCopy").addEventListener("click", function () {
+                    if (!generatedMarkdown) return;
+                    const tempTextarea = document.createElement("textarea");
+                    tempTextarea.value = generatedMarkdown;
+                    document.body.appendChild(tempTextarea);
+                    tempTextarea.select();
+                    try {
+                        document.execCommand("copy");
+                        showToast("Teks Modul Ajar berhasil disalin ke papan klip!", "success");
+                    } catch (err) {
+                        showToast("Gagal menyalin teks modul.");
+                    }
+                    document.body.removeChild(tempTextarea);
+                });
+
+                // Unduh Word Modul Ajar
+                document.getElementById("btnDownload").addEventListener("click", function () {
+                    if (!generatedMarkdown) {
+                        showToast("Tidak ada dokumen untuk diunduh.");
+                        return;
+                    }
+
+                    let htmlContent = marked.parse(generatedMarkdown);
+                    htmlContent = htmlContent.replace(/<div class="page-break" style="page-break-after: always;"><\/div>/g, '<br clear="all" style="page-break-before:always" />');
+
+                    const wordHtml = `
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+    <meta charset="utf-8">
+    <title>Modul Ajar SMPN 10 Tarakan</title>
+    <style>
+        @page WordSection1 {
+            size: 595.3pt 841.9pt;
+            margin: 72.0pt 72.0pt 72.0pt 72.0pt;
+            mso-header-margin: 35.4pt;
+            mso-footer-margin: 35.4pt;
+            mso-paper-source: 0;
+        }
+        div.WordSection1 { page: WordSection1; }
+        body { font-family: "Arial", sans-serif; font-size: 11pt; line-height: 1.5; color: #000; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; margin-bottom: 16pt; color: #000; }
+        h2 { font-size: 13pt; font-weight: bold; margin-top: 18pt; margin-bottom: 8pt; color: #000; border-bottom: 1pt solid #000; padding-bottom: 2pt; }
+        h3 { font-size: 11.5pt; font-weight: bold; margin-top: 14pt; margin-bottom: 5pt; color: #000; }
+        p { margin-bottom: 8pt; text-align: justify; }
+        ul, ol { margin-bottom: 8pt; margin-left: 20pt; }
+        li { margin-bottom: 4pt; text-align: justify; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 14pt; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+        th, td { border: 1pt solid black; padding: 5pt; text-align: left; vertical-align: top; }
+        th { background-color: #e5e7eb; font-weight: bold; }
+        tr { page-break-inside: avoid; }
+        thead { display: table-header-group; }
+        table.no-border, table.no-border th, table.no-border td { border: none !important; background-color: transparent !important; }
+    </style>
+</head>
+<body>
+    <div class="WordSection1">${htmlContent}</div>
+</body>
+</html>`;
+
+                    const blob = new Blob(["\ufeff", wordHtml], { type: "application/msword" });
+                    const mapelClean = document.getElementById("mapel").value.replace(/[^a-z0-9]/gi, "_");
+                    const topikClean = document.getElementById("topik").value.replace(/[^a-z0-9]/gi, "_");
+                    const filename = `Modul_Ajar_SMPN10Trk_${mapelClean}_${topikClean}.doc`;
+
+                    const link = document.createElement("a");
+                    link.href = URL.createObjectURL(blob);
+                    link.download = filename;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    showToast("File Microsoft Word (.doc) sedang diunduh.", "success");
+                });
+
+                // Bank Referensi CP SMP (Perangkat Ajar)
+                document.getElementById("bankCpSmpSelect").addEventListener("change", function (e) {
+                    const key = e.target.value;
+                    if (!key || !bankCpSmpFaseD[key]) return;
+                    const item = bankCpSmpFaseD[key];
+                    document.getElementById("paSubject").value = item.subject;
+                    document.getElementById("paSingkatan").value = item.singkatan;
+                    document.getElementById("paTotalJp").value = item.totalJp;
+                    document.getElementById("paJpMinggu").value = item.jpMinggu;
+                    document.getElementById("paCpRasional").value = item.rasional;
+                    document.getElementById("paCpElemen").value = item.elemen;
+                    showToast(`Referensi CP SMP Fase D (${item.subject}) berhasil dimuat!`, "info");
+                });
+
+                // Tab 6 Dokumen Perangkat Ajar
+                document.querySelectorAll(".pa-tab-btn").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        const docType = btn.getAttribute("data-doc");
+                        if (docType) selectPerangkatTab(docType);
+                    });
+                });
+
+                // Tombol Generate, Cetak, Unduh Perangkat Ajar
+                document.getElementById("btnGeneratePerangkat").addEventListener("click", function () {
+                    generatePerangkatDoc(activePerangkatDoc);
+                });
+                document.getElementById("btnStartPerangkatEmpty").addEventListener("click", function () {
+                    generatePerangkatDoc(activePerangkatDoc);
+                });
+                document.getElementById("btnPrintPerangkat").addEventListener("click", printPerangkatA4);
+                document.getElementById("btnDownloadPerangkatWord").addEventListener("click", downloadPerangkatWord);
+            });
+        })();
+    </script>
+</body>
+</html>
